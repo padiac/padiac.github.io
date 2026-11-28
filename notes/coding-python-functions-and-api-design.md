@@ -261,6 +261,7 @@ In Python, functions are first-class objects. You can:
   ```python
   hash_algorithm = supported_hashes.get(algorithm)
   file_hash = hash_algorithm(contents).hexdigest()
+  ```
 
 ---
 

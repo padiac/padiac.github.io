@@ -33,31 +33,22 @@ The user will not provide any parameters beyond the pasted Markdown block.
 - **Spacing**: one blank line before/after headings and between paragraphs.
 - **Lists**: `-` for unordered; `1.` for ordered.
 - **Tables**: standard Markdown table syntax.
-- **Math**:
-  - Inline: `$...$`
-  - Block: `$$ ... $$` on a single logical line with no internal newlines, blank lines, or indentation.
-  - Escape every underscore inside math as `\_`; never use raw `_` or `_{...}`.
-  - Convert `\(...\)` → `$...$`, `\[...\]` → `$$...$$`.
-  - Remove `\boxed{...}` but keep its content.
-  - Do not use spacing commands such as `\,`, `\!`, `\;`, or `\:` anywhere in math; remove them entirely.
-  - Keep multi-step derivations as separate block equations: close each `$$` after a single formula and add prose between steps.
-  - Stick to forms like `E\_X[...]` without spacing macros; avoid `\mathbb`, `\|`, `\!`.
-  - The renderer does not support `\underbrace`; replace with `\text{(...)}` annotations.
-  - Inside inline math (`$...$`), never use `\,` or `\!`; must be a single uninterrupted LaTeX expression.
-  - For barred Greek letters, avoid braces: use `\bar\alpha\_t` instead of `\bar{\alpha}\_t`.
-  - Always replace literal `*` inside math with `\ast`, and escape every underscore as `\_`.
-  - Keep one blank line before and after block equations.
-  - Never leave equations inside fenced code blocks; convert them into math formats.
+- **Math** (write standard LaTeX; `math-protect.js` shields it from markdown-it):
+  - Inline: `$...$` or `\(...\)`. Display: `$$...$$` or `\[...\]`; display math may span multiple lines.
+  - Write subscripts normally (`x_i`, `\sum_{i=1}^{n}`). Do not escape underscores. Legacy `\_` is still accepted.
+  - Anything MathJax supports works: `\{ \}`, `\\` row breaks in `cases` / `aligned` / `pmatrix`, `\|`, `\,`, `\mathbb`, `\boxed`, `\underbrace`, `\%`, `<`, `*`, `\bar{\alpha}`, `\left( ... \right)`.
+  - A literal dollar sign in prose is `\$`.
+  - Avoid `_` inside `\text{...}`; use `\text{max-len}` or `\text{loss}_{\text{reg}}`.
+  - Keep one blank line before and after display equations.
+  - Never leave equations inside fenced code blocks (they would show as code); close every code fence.
 - **Text style**: **bold** as `**text**`; _italic_ as `_text_`; code as `` `code` ``.
 - **Punctuation**: use half-width (English) punctuation; do not mix CJK and English punctuation.
 - **Links/Images**: `[Title](URL)` and `![Alt](URL)`.
 - **No HTML** or unusual syntax.
 
-### Math Normalization Example
+### Math Example
 
-Input: `$$ L_{reg} = \frac{1}{M} \sum_{i=1}^{M} ... $$`
-
-Normalized: `$$ L\_{reg} = \frac{1}{M} \sum\_{i=1}^{M} ... $$`
+Math is kept as written: `$$ L_{reg} = \frac{1}{M} \sum_{i=1}^{M} (x_i - \hat{x}_i)^2 $$` needs no conversion.
 
 ---
 

@@ -261,7 +261,9 @@ async function renderPostContent(post, container) {
     reading.textContent = `${window.readingMinutes(markdown)} min read`;
     reading.hidden = false;
 
-    container.innerHTML = renderer.render(markdown);
+    // Keep TeX away from markdown-it so `_`, `\\`, `\{`, `\%`, `<` survive intact.
+    const { text, store } = window.protectMath(markdown);
+    container.innerHTML = window.restoreMath(renderer.render(text), store);
     rewriteRelativeImageSources(container, post.slug);
     enhanceImages(container);
     await renderMermaidBlocks(container);

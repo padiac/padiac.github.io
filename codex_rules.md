@@ -26,50 +26,23 @@ The user will not provide any parameters beyond the pasted Markdown block.
 - **Spacing**: one blank line before/after headings and between paragraphs.
 - **Lists**: `-` for unordered; `1.` for ordered.
 - **Tables**: standard Markdown table syntax.
-- **Math**:
-- Inline: `$...$`
-- Block:
-  ```
-  $$
-  ...
-  $$
-  ```
-  - Keep every display formula on a single logical line inside `$$ ... $$` with no internal newlines, blank lines, or indentation; collapse multi-line equations into one line so GitHub Pages renders them.
-  - Escape every underscore inside math as `\_`; never use raw `_` or `_{...}`.
-  - Convert `\(...\)` -> `$...$`, `\[...\]` -> `$$...$$`.
-  - Remove `\boxed{...}` but keep its content.
-  - Do not use spacing commands such as `\,`, `\!`, `\;`, or `\:` anywhere in math (inline or block); remove them entirely, especially inside block formulas, or the GitHub Pages renderer will fail the equation.
-  - Keep multi-step derivations as separate block equations: close each `$$` after a single formula and add prose (or list items) between steps instead of stacking lines inside one pair of `$$`.
-  - When writing expectations or similar operators, stick to forms like `E\_X[...]` without any spacing macros so no stray exclamation marks appear in the rendered output.
-  - In the GitHub Pages kramdown + MathJax lite environment, avoid extended macros such as `\mathbb`, `\|`, and `\!`; use plain `E\_X` instead of `\mathbb{E}`, prefer `\Vert` for norms, and skip manual spacing commands so formulas render consistently across pages.
-  - The GitHub Pages math renderer does not support `\underbrace` or other AMS-style extensible symbols. Replace `\underbrace{...}_{...}` with inline annotations such as `\text{(...)}`
-    placed after the term to ensure the formula renders correctly.
-  - Inside inline math (`$...$`), never use `\,` or `\!`. Inline math on GitHub must contain only a single uninterrupted LaTeX expression without manual spacing macros or newlines.
-  - For barred Greek letters, avoid braces: use `\bar\alpha\_t` instead of `\bar{\alpha}\_t` (braces can break rendering on GitHub Pages MathJax/Katex).
-  - Always replace literal `*` symbols inside math expressions with `\ast`, and escape every underscore in math as `\_`.
-  - If Markdown still swallows a subscript, ensure the underscore is escaped and keep the subscript literal (e.g., `$\hat{\theta}\_E$` or `$\hat{\theta}\_ME$`). Do not use `_` or `_{...}` and do not add spacing macros.
-  - Keep one blank line before and after block equations.
-  - Never leave equations inside fenced code blocks; convert them into the inline or block math formats above.
+- **Math** (write standard LaTeX; `math-protect.js` shields it from markdown-it before MathJax runs):
+  - Inline: `$...$` or `\(...\)`. Display: `$$...$$` or `\[...\]`; display math may span multiple lines.
+  - Write subscripts normally (`x_i`, `\sum_{i=1}^{n}`). Do not escape underscores. Legacy `\_` is still accepted.
+  - Anything MathJax supports works: `\{ \}`, `\\` row breaks in `cases` / `aligned` / `pmatrix`, `\|`, `\,`, `\mathbb`, `\boxed`, `\underbrace`, `\%`, `<`, `*`, `\bar{\alpha}`, `\left( ... \right)`.
+  - A literal dollar sign in prose is `\$`.
+  - Avoid `_` inside `\text{...}`; use `\text{max-len}` or `\text{loss}_{\text{reg}}`.
+  - Keep one blank line before and after display equations.
+  - Never leave equations inside fenced code blocks (they would show as code); close every code fence.
 - **Text style**: **bold** as `**text**`; _italic_ as `_text_`; code as `` `code` ``.
 - **Punctuation**: use half-width (English) punctuation; do not mix CJK and English punctuation.
 - **Links/Images**: `[Title](URL)` and `![Alt](URL)`.
 - **No HTML** or unusual syntax.
 
-## Math Normalization (GitHub Pages Stability)
-Normalize the following math for GitHub Pages stability.
+## Math (no normalization needed)
+Math is kept exactly as written. For example this needs no conversion:
 
-Rules to apply:
-- Keep display math in `$$ ... $$` on a single line.
-- Escape ALL subscripts by replacing `_` with `\_` inside math.
-- Do NOT revert `\_` back to `_{...}`.
-- Do NOT introduce line breaks or formatting changes.
-- Output the math exactly as it should appear in the final Markdown.
-
-Input math:
-$$ L_{reg} = \frac{1}{M} \sum_{i=1}^{M} \left[(x_{i} - \hat{x}_{i})^{2} + (y_{i} - \hat{y}_{i})^{2} + (w_{i} - \hat{w}_{i})^{2} + (h_{i} - \hat{h}_{i})^{2}\right] $$
-
-Normalized output:
-$$ L\_{reg} = \frac{1}{M} \sum\_{i=1}^{M} \left[(x\_{i} - \hat{x}\_{i})^{2} + (y\_{i} - \hat{y}\_{i})^{2} + (w\_{i} - \hat{w}\_{i})^{2} + (h\_{i} - \hat{h}\_{i})^{2}\right] $$
+$$ L_{reg} = \frac{1}{M} \sum_{i=1}^{M} \left[(x_{i} - \hat{x}_{i})^{2} + (y_{i} - \hat{y}_{i})^{2}\right] $$
 
 ---
 

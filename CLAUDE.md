@@ -25,7 +25,7 @@ Required because `post.js` and `notes.js` use `fetch()` to load Markdown from `n
 
 When the user pastes raw Markdown to publish, execute all steps automatically:
 
-1. Normalize Markdown per the math and formatting rules below.
+1. Normalize Markdown per the formatting rules below (math stays standard LaTeX).
 2. Detect or reuse category from `posts-data.js`.
 3. Derive `title`, `slug`, `summary` (category-prefixed slug and title).
 4. Remove the top-level H1 from saved Markdown (site renders title from metadata).
@@ -78,35 +78,28 @@ Prepend new entries (newest first). Preserve `window.POSTS = [ ... ];` wrapper.
 - **Punctuation**: Half-width (English) punctuation only, no CJK punctuation mixing.
 - **No HTML** or unusual syntax.
 
-### Math Rules (Critical)
+### Math Rules
 
-- **Inline**: `$...$`
-- **Block**: `$$ ... $$` on a **single logical line**, no internal newlines.
-- **Escape ALL underscores** in math as `\_`. Never use raw `_` or `_{...}`.
-  - Example: `$\sum\_{i=1}^{n} x\_i$` not `$\sum_{i=1}^{n} x_i$`.
-- **No `\|`** — use `\lvert`, `\rvert`, or `\Vert` instead.
-- **No spacing commands**: no `\,`, `\!`, `\;`, `\:` anywhere in math.
-- **No `\mathbb`** — use plain letters (e.g., `E\_X` not `\mathbb{E}\_X`).
-- **No `\underbrace`** — replace with `\text{(...)}` annotations.
-- **No `\boxed{...}`** — keep content, remove wrapper.
-- **Replace `*` with `\ast`** inside math.
-- **Barred Greek**: `\bar\alpha\_t` not `\bar{\alpha}\_t` (no braces).
-- **`\left`/`\right`**: prefer `\bigl`/`\bigr` to avoid rendering issues.
-- **One blank line** before and after block equations.
-- **Never put equations inside fenced code blocks**.
-- Multi-step derivations: separate `$$` blocks with prose between them, not stacked inside one `$$`.
-- `\begin{cases}` is OK but keep on single line: `$$ f(x) = \begin{cases} a, & x > 0 \\ b, & \text{otherwise} \end{cases} $$`
+`post.js` protects math from markdown-it before rendering (`math-protect.js`), so write **standard LaTeX**, the same as in VS Code, GitHub or any LaTeX editor. No escaping tricks.
 
-### Math Normalization Example
+- **Inline**: `$...$` or `\(...\)`. **Display**: `$$...$$` or `\[...\]`; display math may span multiple lines.
+- **Subscripts**: write `x_i`, `\sum_{i=1}^{n}` normally. Do not escape underscores. (Legacy `\_` inside math is still accepted and treated as `_`, so old notes keep working.)
+- **Anything MathJax supports works**: `\{ \}`, `\\` row breaks in `cases` / `aligned` / `pmatrix`, `\|`, `\,` `\;` `\!`, `\mathbb`, `\boxed`, `\underbrace`, `\%`, `<`, `>`, `*`, `\bar{\alpha}`, `\left( ... \right)`.
+- **Literal dollar sign** in prose: write `\$` (e.g. `\$5`), otherwise `$5 and $10` becomes math.
+- **Code**: math inside inline code or fenced code blocks is shown as code, not rendered. Close every code fence.
+- **`\text{...}`**: avoid `_` inside it; write `\text{max-len}` or move the subscript outside: `\text{loss}_{\text{reg}}`.
+- **Hidden math**: formulas inside `<!-- ... -->` are not rendered (fine for drafts).
+- **Spacing**: one blank line before and after display equations.
+- **Verify**: after publishing, open the post locally (`python -m http.server`, then `post.html?slug=<slug>`); there must be no red MathJax error text.
 
-Input:
+### Math Example
+
 ```
-$$ L_{reg} = \frac{1}{M} \sum_{i=1}^{M} (x_{i} - \hat{x}_{i})^{2} $$
-```
+The loss is $L_{reg} = \frac{1}{M}\sum_{i=1}^{M} (x_i - \hat{x}_i)^2$, and
 
-Correct output:
-```
-$$ L\_{reg} = \frac{1}{M} \sum\_{i=1}^{M} (x\_{i} - \hat{x}\_{i})^{2} $$
+$$
+f(x) = \begin{cases} 1, & x > 0 \\ 0, & \text{otherwise} \end{cases}
+$$
 ```
 
 ---
