@@ -921,6 +921,25 @@ a.chip:hover {
   }
 }
 
+/* Wide screens: more room for long formulas (820 + 56 gap + 220 TOC fits in 1160). */
+@media (min-width: 1300px) {
+  :root {
+    --read-width: 820px;
+  }
+}
+
+/* Very wide screens: 960px fits all but the two widest display formulas;
+   post.js shrinks those slightly (fitDisplayMath) so none need a scrollbar. */
+@media (min-width: 1440px) {
+  :root {
+    --read-width: 960px;
+  }
+
+  .post-page .container {
+    max-width: 1300px;
+  }
+}
+
 /* Post footer navigation */
 .post-nav {
   display: grid;

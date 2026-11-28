@@ -143,6 +143,26 @@ async function typesetMath(container) {
   }
 }
 
+// Shrink display formulas that are wider than the column (down to 75%)
+// so they fit without a horizontal scrollbar. Re-runs on resize.
+function fitDisplayMath(container) {
+  const MIN_SCALE = 0.75;
+  container.querySelectorAll('mjx-container[display="true"]').forEach((c) => {
+    if (!c.dataset.naturalWidth) {
+      // Tagged equations carry their real width as an inline min-width.
+      const math = c.querySelector(':scope > mjx-math');
+      const natural = c.style.minWidth ? parseFloat(c.style.minWidth) : math && math.getBoundingClientRect().width;
+      if (!natural) return;
+      c.dataset.naturalWidth = natural;
+    }
+    const style = getComputedStyle(c);
+    const available = c.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const natural = parseFloat(c.dataset.naturalWidth);
+    const scale = natural > available ? Math.max(MIN_SCALE, available / natural) : 1;
+    c.style.fontSize = scale < 1 ? `${(scale * 100).toFixed(1)}%` : '';
+  });
+}
+
 function headingId(text, used) {
   let base = text
     .trim()
@@ -269,6 +289,12 @@ async function renderPostContent(post, container) {
     await renderMermaidBlocks(container);
     enhanceCodeBlocks(container);
     await typesetMath(container);
+    fitDisplayMath(container);
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => fitDisplayMath(container), 150);
+    });
     buildToc(container);
   } catch (err) {
     console.error(err);
