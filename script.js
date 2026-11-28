@@ -1,3 +1,55 @@
+// Shared helpers for every page.
+
+window.SITE_SECTIONS = {
+  ml: {
+    label: 'Machine Learning Notes',
+    href: 'ml-notes.html',
+    categories: [
+      'Machine Learning',
+      'Machine Learning System Design',
+      'Statistics',
+      'Bayesian Inference',
+      'Diffusion',
+      'Flow Matching',
+      'EBM',
+      'LLM Engineering',
+      'LLM'
+    ]
+  },
+  coding: {
+    label: 'Software Engineering',
+    href: 'coding-notes.html',
+    categories: ['Coding', 'System Design']
+  }
+};
+
+window.sectionForCategory = function (category) {
+  const sections = window.SITE_SECTIONS;
+  return Object.keys(sections).find((key) => sections[key].categories.includes(category)) || 'ml';
+};
+
+// Titles are stored as "<Category> - <Title>"; the category is already shown as a chip.
+window.displayTitle = function (post) {
+  const prefix = `${post.category} - `;
+  return post.title.startsWith(prefix) ? post.title.slice(prefix.length) : post.title;
+};
+
+// Rough reading time: ~400 CJK chars/min, ~220 English words/min. Math is ignored.
+window.readingMinutes = function (markdown) {
+  const text = markdown
+    .replace(/\$\$[\s\S]*?\$\$/g, ' ')
+    .replace(/\$[^$\n]*\$/g, ' ')
+    .replace(/```[\s\S]*?```/g, ' ');
+  const cjk = (text.match(/[㐀-鿿]/g) || []).length;
+  const words = (text.replace(/[㐀-鿿]/g, ' ').match(/[A-Za-z0-9]+/g) || []).length;
+  return Math.max(1, Math.round(cjk / 400 + words / 220));
+};
+
+window.formatDate = function (value) {
+  const ts = Date.parse(value);
+  return Number.isFinite(ts) ? new Date(ts).toISOString().slice(0, 10) : value;
+};
+
 const currentYear = document.querySelector('#year');
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
@@ -11,3 +63,12 @@ if (eh) {
   a.textContent = addr;
   eh.appendChild(a);
 }
+
+// Homepage: show how many notes each section has.
+document.querySelectorAll('[data-count]').forEach((el) => {
+  const section = window.SITE_SECTIONS[el.dataset.count];
+  const posts = Array.isArray(window.POSTS) ? window.POSTS : [];
+  if (!section || !posts.length) return;
+  const n = posts.filter((p) => section.categories.includes(p.category)).length;
+  el.textContent = `${n} notes · `;
+});

@@ -3,37 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Post · Xingfu Du</title>
+  <title>Notes · Xingfu Du</title>
+  <meta name="description" content="Technical notes by Xingfu Du." />
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Xingfu Du" />
+  <meta property="og:title" content="Notes · Xingfu Du" />
+  <meta property="og:description" content="Technical notes by Xingfu Du." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="post-page">
   <div class="wrapper-masthead">
     <div class="container">
       <header class="masthead">
         <div class="site-info">
           <h1 class="site-name"><a href="index.html">Xingfu Du</a></h1>
-          <p class="site-tagline">Machine Learning Notes</p>
+          <p class="site-tagline" id="section-tagline">Machine Learning Notes</p>
         </div>
         <nav class="site-nav">
-          <a href="index.html" aria-label="Home">Home</a>
-          <a href="ml-notes.html" aria-label="Machine Learning Notes">Machine Learning Notes</a>
+          <a href="index.html">Home</a>
+          <a href="ml-notes.html" id="section-link">Machine Learning Notes</a>
         </nav>
       </header>
     </div>
   </div>
 
   <main id="main" class="container">
-    <article class="page">
-      <div class="post-header">
-        <span class="chip" id="post-category"></span>
-        <h1 id="post-title"></h1>
-        <time id="post-date" class="muted"></time>
-      </div>
-      <div id="post-content" class="post-content"></div>
-    </article>
+    <div class="page post-layout">
+      <article>
+        <header class="post-header">
+          <a class="chip" id="post-category" href="#"></a>
+          <h1 id="post-title"></h1>
+          <div class="post-meta">
+            <time id="post-date"></time>
+            <span id="post-reading" class="dot" hidden></span>
+          </div>
+        </header>
+
+        <details class="toc-mobile">
+          <summary>Contents</summary>
+          <nav class="toc" aria-label="Table of contents"></nav>
+        </details>
+
+        <div id="post-content" class="post-content"></div>
+
+        <nav class="post-nav" id="post-nav" aria-label="More notes" hidden></nav>
+        <section class="related" id="related" hidden>
+          <h2>More in this category</h2>
+          <ul></ul>
+        </section>
+      </article>
+
+      <aside class="toc-aside">
+        <nav class="toc" aria-label="Table of contents">
+          <p class="toc-title">Contents</p>
+        </nav>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">
@@ -78,6 +112,7 @@
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/markdown-it@13.0.1/dist/markdown-it.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
   <script defer src="script.js"></script>
   <script defer src="posts-data.js"></script>

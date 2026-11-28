@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Machine Learning Notes · Xingfu Du</title>
+  <meta name="description" content="Notes on machine learning, diffusion models, flow matching, EBM, Bayesian inference, statistics and LLM engineering." />
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Xingfu Du" />
+  <meta property="og:title" content="Machine Learning Notes · Xingfu Du" />
+  <meta property="og:description" content="Notes on machine learning, diffusion models, flow matching, EBM, Bayesian inference, statistics and LLM engineering." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -42,8 +51,6 @@
       </div>
 
       <div id="posts" class="post-grid" aria-live="polite"></div>
-
-      <div class="pagination" id="pagination" aria-label="Pagination"></div>
     </article>
   </main>
 
@@ -56,14 +63,5 @@
   <script defer src="script.js"></script>
   <script defer src="posts-data.js"></script>
   <script defer src="notes.js"></script>
-  <script>
-    // Basic routing: support ?category=...
-    const params = new URLSearchParams(location.search);
-    const category = params.get('category');
-    if (category) {
-      const btn = [...document.querySelectorAll('.tab')].find(b => b.dataset.category === category);
-      if (btn) btn.click();
-    }
-  </script>
 </body>
 </html>

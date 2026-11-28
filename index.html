@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Xingfu Du · Personal Site</title>
+    <meta name="description" content="Xingfu Du — software engineer and physics Ph.D. Notes on machine learning, diffusion models, statistics and software engineering." />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xingfu Du" />
+    <meta property="og:title" content="Xingfu Du · Personal Site" />
+    <meta property="og:description" content="Software engineer and physics Ph.D. Notes on machine learning, diffusion models, statistics and software engineering." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,61 +30,39 @@
             <p class="site-tagline">Software Engineer · Ph.D. in Physics</p>
           </div>
           <nav class="site-nav">
-            <a
-              href="https://www.linkedin.com/in/xingfu-du-0b149287/"
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn"
-              >LinkedIn</a
-            >
-            <a
-              href="https://github.com/XingfuDu-dimer"
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub"
-              >GitHub</a
-            >
-            <a
-              href="https://scholar.google.com/citations?user=7BGf9nUAAAAJ"
-              target="_blank"
-              rel="noopener"
-              aria-label="Google Scholar"
-              >Google Scholar</a
-            >
+            <a href="https://www.linkedin.com/in/xingfu-du-0b149287/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/padiac" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://scholar.google.com/citations?user=7BGf9nUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
           </nav>
         </header>
       </div>
     </div>
 
     <main id="main" class="container">
-      <article class="page">
-        <h1>About</h1>
+      <article class="page home">
         <div class="intro">
-          <img
-            class="profile"
-            src="https://avatars.githubusercontent.com/u/9919?v=4"
-            alt="Portrait of Xingfu Du"
-          />
+          <!-- To use a photo instead: <img class="profile" src="notes-assets/profile.jpg" alt="Portrait of Xingfu Du" /> -->
+          <div class="profile profile-monogram" role="img" aria-label="Xingfu Du">XD</div>
           <div class="intro-text">
             <p>
               I am a software engineer with 4 years of experience. Ph.D. in Physics
               with 4+ years of combined research and software development.
               Published 4 scientific papers; I am interested in data analysis, coding, and problem solving.
             </p>
-            <p>
-              I’ve led 0→1 product launches at early-stage startups and helped
-              large organizations build engineering enablement platforms. Away
-              from the keyboard you’ll find me writing, shooting photos, or on a
-              long run.
-            </p>
           </div>
         </div>
 
         <div class="notes-cta">
-          <a class="notes-button" href="ml-notes.html"
-            >Notes on Machine Learning &amp; Statistics</a
-          >
-          <a class="notes-button" href="coding-notes.html">Software Engineering</a>
+          <a class="notes-button" href="ml-notes.html">
+            <strong>Machine Learning &amp; Statistics</strong>
+            <span>Diffusion, flow matching, EBM, Bayesian inference, LLM</span>
+            <em><span data-count="ml"></span>Read notes →</em>
+          </a>
+          <a class="notes-button" href="coding-notes.html">
+            <strong>Software Engineering</strong>
+            <span>C++, algorithms, systems and tooling</span>
+            <em><span data-count="coding"></span>Read notes →</em>
+          </a>
         </div>
 
         <h2 id="contact">Contact</h2>
@@ -84,41 +71,39 @@
           <li>✉️ <span id="email-holder"></span></li>
         </ul>
 
-        <h2 id="professional-experience">Professional Experience</h2>
-        <ul class="item-list">
-          <li>
-            <h3>
-              Applied Materials — Embedded Software Engineer
+        <h2 id="professional-experience">Experience</h2>
+        <ol class="timeline">
+          <li class="current">
+            <div class="timeline-head">
+              <h3>Applied Materials <span class="role">· Embedded Software Engineer</span></h3>
               <span class="item-meta">San Jose, CA · 2026 – Present</span>
-            </h3>
+            </div>
             <ul>
               <li>Nano Imprint Lithography</li>
             </ul>
           </li>
           <li>
-            <h3>
-              Dimer Instruments — Founding Software Engineer
+            <div class="timeline-head">
+              <h3>Dimer Instruments <span class="role">· Founding Software Engineer</span></h3>
               <span class="item-meta">Santa Barbara, CA · 2024 – 2026</span>
-            </h3>
+            </div>
             <ul>
-              <li>
-                Designed hardware and embedded systems for instrument software
-              </li>
+              <li>Designed hardware and embedded systems for instrument software</li>
               <li>Thermal Modeling, Light Source Control</li>
             </ul>
           </li>
           <li>
-            <h3>
-              SenseBrain Technology — Software Engineer
+            <div class="timeline-head">
+              <h3>SenseBrain Technology <span class="role">· Software Engineer</span></h3>
               <span class="item-meta">San Jose, CA · 2021 – 2023</span>
-            </h3>
+            </div>
             <ul>
               <li>AIGC Team — Stable Diffusion on Mobile</li>
               <li>Nightsight Team — AIPE Fusion</li>
-              <li>RGBCMY & RGBW</li>
+              <li>RGBCMY &amp; RGBW</li>
             </ul>
           </li>
-        </ul>
+        </ol>
 
         <h2 id="academic-research">Academic Research</h2>
         <p>
@@ -127,67 +112,46 @@
           quantification, and simulation-ready parameterizations.
         </p>
 
-        <h3>Selected Publications</h3>
-        <ul class="item-list">
+        <ul class="pub-list">
           <li>
-            <a href="https://arxiv.org/abs/1903.06730" target="_blank">
-              From the Microscopic to the Macroscopic World: From Nucleons to
-              Neutron Stars (2019)
+            <a href="https://arxiv.org/abs/1903.06730" target="_blank" rel="noopener">
+              From the Microscopic to the Macroscopic World: From Nucleons to Neutron Stars
             </a>
-            <span class="item-meta"
-              >S. Gandolfi, J. Lippuner, A. W. Steiner, I. Tews, X. Du, M.
-              Al-Mamun</span
-            >
+            <span class="item-meta">S. Gandolfi, J. Lippuner, A. W. Steiner, I. Tews, <b>X. Du</b>, M. Al-Mamun · 2019</span>
           </li>
           <li>
-            <a
-              href="https://academic.oup.com/mnras/article/486/4/5441/5485663"
-              target="_blank"
-            >
-              Hyperons and Quarks in Proto-Neutron Stars (2019)
+            <a href="https://academic.oup.com/mnras/article/486/4/5441/5485663" target="_blank" rel="noopener">
+              Hyperons and Quarks in Proto-Neutron Stars
             </a>
-            <span class="item-meta"
-              >J. Roark, X. Du, C. Constantinou, V. Dexheimer, A. W. Steiner, J.
-              R. Stone</span
-            >
+            <span class="item-meta">J. Roark, <b>X. Du</b>, C. Constantinou, V. Dexheimer, A. W. Steiner, J. R. Stone · MNRAS 2019</span>
           </li>
           <li>
-            <a
-              href="https://link.aps.org/doi/10.1103/PhysRevC.99.025803"
-              target="_blank"
-            >
-              Hot and Dense Homogeneous Nucleonic Matter Constrained by
-              Observations, Experiment, and Theory (2019)
+            <a href="https://link.aps.org/doi/10.1103/PhysRevC.99.025803" target="_blank" rel="noopener">
+              Hot and Dense Homogeneous Nucleonic Matter Constrained by Observations, Experiment, and Theory
             </a>
-            <span class="item-meta">X. Du, A. W. Steiner, J. W. Holt</span>
+            <span class="item-meta"><b>X. Du</b>, A. W. Steiner, J. W. Holt · Phys. Rev. C 2019</span>
           </li>
           <li>
-            <a
-              href="https://link.aps.org/doi/10.1103/PhysRevC.105.035803"
-              target="_blank"
-            >
-              Hot and Dense Matter Equation of State Probability Distributions
-              for Astrophysical Simulations (2022)
+            <a href="https://link.aps.org/doi/10.1103/PhysRevC.105.035803" target="_blank" rel="noopener">
+              Hot and Dense Matter Equation of State Probability Distributions for Astrophysical Simulations
             </a>
-            <span class="item-meta">X. Du, A. W. Steiner, J. W. Holt</span>
+            <span class="item-meta"><b>X. Du</b>, A. W. Steiner, J. W. Holt · Phys. Rev. C 2022</span>
           </li>
         </ul>
 
         <p class="last-updated">
-          Last updated: <span id="last-updated">2026-06</span>
+          Last updated: <span id="last-updated">2026-11</span>
         </p>
       </article>
     </main>
 
     <footer class="footer">
       <div class="container">
-        <small
-          >© <span id="year"></span> Xingfu Du · Open to new
-          collaborations</small
-        >
+        <small>© <span id="year"></span> Xingfu Du · Open to new collaborations</small>
       </div>
     </footer>
 
+    <script src="posts-data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
