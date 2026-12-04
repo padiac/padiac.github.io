@@ -584,6 +584,14 @@ a.chip:hover {
   border-radius: 8px;
 }
 
+.collage-grid.collage-wide {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.collage-grid.collage-wide .collage-cell {
+  aspect-ratio: 16 / 9;
+}
+
 /* ==========================================================================
    Post page
    ========================================================================== */

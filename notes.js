@@ -56,16 +56,35 @@ function extractImages(markdown, slug) {
   return out;
 }
 
-function loadImageMeta(src) {
+// YouTube thumbnails: always ask for the largest size (maxresdefault, 1280x720).
+const YT_THUMB = /^(https?:\/\/(?:i\d?\.ytimg\.com|img\.youtube\.com)\/vi\/[^/]+\/)(?:default|mqdefault|hqdefault|sddefault|maxresdefault)\.jpg/i;
+
+function upgradeThumb(src) {
+  const m = src.match(YT_THUMB);
+  return m ? `${m[1]}maxresdefault.jpg` : src;
+}
+
+function probeImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => {
-      const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
-      resolve({ src, ratio });
-    };
+    img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = src;
   });
+}
+
+async function loadImageMeta(rawSrc) {
+  let src = upgradeThumb(rawSrc);
+  let img = await probeImage(src).catch(() => null);
+  // Videos without a maxres frame give a 404 / 120x90 placeholder: fall back to hqdefault.
+  if (YT_THUMB.test(src) && (!img || img.naturalWidth <= 120)) {
+    src = src.replace(/maxresdefault\.jpg/i, 'hqdefault.jpg');
+    img = await probeImage(src);
+  } else if (!img) {
+    throw new Error(`Image failed: ${src}`);
+  }
+  const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
+  return { src, ratio };
 }
 
 function fetchMarkdown(slug) {
@@ -93,9 +112,11 @@ function renderMedia(card, metas) {
   }
 
   card.classList.add('media-collage');
+  // Keep wide frames (e.g. 16:9 video covers) wide instead of cropping them to squares.
+  const allWide = metas.every((m) => m.ratio > 1.2);
   mediaSlot.innerHTML = `
     <div class="thumb thumb-collage">
-      <div class="collage-grid">
+      <div class="collage-grid${allWide ? ' collage-wide' : ''}">
         ${metas
           .map((m) => `<div class="collage-cell"><img src="${m.src}" alt="" loading="lazy" decoding="async" /></div>`)
           .join('')}
