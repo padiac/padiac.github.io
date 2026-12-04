@@ -1,5 +1,12 @@
 window.POSTS = [
   {
+    slug: 'ebm-kl-divergence-and-objective-function',
+    title: 'EBM - KL 散度与目标函数的清楚写法',
+    date: '2026-12-04T08:24:39Z',
+    category: 'EBM',
+    summary: '把 EBM 目标函数拆成只用数据和只用模型两部分, 用 KL 散度说明为什么最小化它是对的, 再推到训练梯度, Fokker-Planck 方程, 以及 Metropolis, Langevin 和 MALA 为什么采到 p.'
+  },
+  {
     slug: 'ebm-mcmc-from-dart-throwing-to-detailed-balance',
     title: 'EBM - MCMC 笔记: 从扔点到细致平衡',
     date: '2026-12-04T07:17:27Z',
