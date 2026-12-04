@@ -4,7 +4,6 @@ window.POSTS = [
     title: 'Imitation Learning - SO-101 机械臂模仿学习: 项目进展',
     date: '2026-12-04T08:37:26Z',
     category: 'Imitation Learning',
-    tags: ['AI Research'],
     summary: '用 SO-101 机械臂和 LeRobot 从自己录的示范训练策略, 做成了放一个方块进碗和把碗里 6 个方块全部拿出来. 附两段实机视频和这几个月的主要经验.'
   },
   {
