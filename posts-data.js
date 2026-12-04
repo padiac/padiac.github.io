@@ -1,5 +1,21 @@
 window.POSTS = [
   {
+    slug: 'ai-research-fast-learning-vs-forgetting-protection-and-repetition',
+    title: 'AI Research - 学得快与不遗忘: 一个问题还是几个, 以及 "保护 + 重复" 猜想的检验',
+    date: '2026-12-04T22:01:49Z',
+    category: 'AI Research',
+    tags: ['LLM'],
+    summary: '"学得快" 和 "不遗忘" 是相关但不同的两个问题, 难在交叉处: 见一两次就写进长期记忆且不伤旧知识. 对照人脑的突触保护, 海马体快记和回放, 检验 "保护 + 重复" 猜想.'
+  },
+  {
+    slug: 'ai-research-minimal-data-domain-specific-small-models',
+    title: 'AI Research - 用最小必要数据训练领域专用小模型: 路线与进展 (2026)',
+    date: '2026-12-04T22:01:48Z',
+    category: 'AI Research',
+    tags: ['LLM'],
+    summary: '只用数学数据从头训的小模型在合成题上能学会推理, 但在竞赛级数学上还比不过通用底座续训加蒸馏/RL 的小模型. 通用数据不能为零, 每种语境约 1% 就够.'
+  },
+  {
     slug: 'robotics-so101-project-progress',
     title: 'Robotics - SO-101 Robot Arm: Project Progress',
     date: '2026-12-04T08:37:26Z',
