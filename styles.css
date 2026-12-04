@@ -24,23 +24,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-page: #141516;
-    --bg-surface: #1c1e20;
-    --bg-subtle: #23262a;
-    --bg-math: #1a1d20;
-    --color-text: #e4e1dc;
-    --color-muted: #a19c94;
-    --color-heading: #f5f2ed;
-    --color-accent: #8fb3e8;
-    --color-accent-soft: rgba(143, 179, 232, 0.12);
-    --color-border: #2e3236;
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
-    color-scheme: dark;
-  }
-}
 
 /* ==========================================================================
    Base
@@ -435,10 +418,6 @@ p { margin: 16px 0; }
   border-color: var(--color-accent);
   background: var(--color-accent);
   color: #fff;
-}
-
-@media (prefers-color-scheme: dark) {
-  .tab.active { color: #0b1514; }
 }
 
 /* Group tab (e.g. Robotics): a small gap and a dashed edge set it apart from the single-category tabs. */

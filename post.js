@@ -73,8 +73,7 @@ async function renderMermaidBlocks(container) {
   if (!window.mermaid) return;
   const codeBlocks = container.querySelectorAll('pre > code.language-mermaid');
   if (codeBlocks.length === 0) return;
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+  mermaid.initialize({ startOnLoad: false, theme: 'default' });
   codeBlocks.forEach((code) => {
     const div = document.createElement('div');
     div.className = 'mermaid';
