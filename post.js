@@ -325,6 +325,14 @@ async function renderPostContent(post, container) {
   const catEl = document.getElementById('post-category');
   catEl.textContent = post.category;
   catEl.href = `${section.href}?category=${encodeURIComponent(post.category)}`;
+  // Extra tags link to their own tab in the same section.
+  (post.tags || []).slice().reverse().forEach((tag) => {
+    const tagEl = document.createElement('a');
+    tagEl.className = 'chip';
+    tagEl.textContent = tag;
+    tagEl.href = `${section.href}?category=${encodeURIComponent(tag)}`;
+    catEl.after(tagEl);
+  });
 
   const title = window.displayTitle(post);
   titleEl.textContent = title;

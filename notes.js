@@ -139,7 +139,7 @@ function cardHtml(p) {
     <a class="post-card" data-slug="${escapeHtml(p.slug)}" href="post.html?slug=${encodeURIComponent(p.slug)}">
       <div class="post-card__body">
         <div class="post-card__head">
-          <span class="chip">${escapeHtml(p.category)}</span>
+          ${window.postCategories(p).map((c) => `<span class="chip">${escapeHtml(c)}</span>`).join('')}
           <time class="muted" datetime="${escapeHtml(p.date)}">${escapeHtml(date)}</time>
           <span class="muted dot read-time" hidden></span>
         </div>
@@ -202,7 +202,7 @@ function renderPosts(posts) {
     const cat = btn.dataset.category;
     tabMatches.set(cat, btn.dataset.categories ? expand(splitList(btn.dataset.categories)) : [cat]);
   });
-  const inTab = (cat) => (p) => tabMatches.get(cat).includes(p.category);
+  const inTab = (cat) => (p) => window.postCategories(p).some((c) => tabMatches.get(cat).includes(c));
 
   // Add counts to each tab; hide tabs with no notes.
   tabs.forEach((btn) => {

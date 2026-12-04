@@ -47,6 +47,13 @@ window.sectionForCategory = function (category) {
   return Object.keys(sections).find((key) => sections[key].categories.includes(category)) || 'ml';
 };
 
+// A post's primary category plus any extra tags (optional `tags` array in posts-data.js).
+// The primary category decides the section, breadcrumb and prev/next; tags only add
+// the post to more tabs and show extra chips.
+window.postCategories = function (post) {
+  return [post.category, ...(Array.isArray(post.tags) ? post.tags : [])];
+};
+
 // Titles are stored as "<Category> - <Title>"; the category is already shown as a chip.
 window.displayTitle = function (post) {
   const prefix = `${post.category} - `;

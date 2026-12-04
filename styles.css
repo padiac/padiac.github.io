@@ -541,6 +541,10 @@ p { margin: 16px 0; }
   background: var(--color-accent-soft);
 }
 
+.post-header .chip + .chip {
+  margin-left: 6px;
+}
+
 a.chip:hover {
   text-decoration: none;
   filter: brightness(1.1);

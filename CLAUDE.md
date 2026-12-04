@@ -65,6 +65,8 @@ When the user pastes raw Markdown to publish, execute all steps automatically:
 }
 ```
 
+Optional: `tags: ['<ExistingCategory>']` after `category` adds the post to more tabs (see AI Research Notes below). Leave it out for normal posts.
+
 Prepend new entries (newest first). Preserve `window.POSTS = [ ... ];` wrapper.
 
 ### AI Research Notes
@@ -72,6 +74,7 @@ Prepend new entries (newest first). Preserve `window.POSTS = [ ... ];` wrapper.
 Survey-style write-ups on current AI research (literature reviews of a question, e.g. continual learning and catastrophic forgetting) live in the Machine Learning Notes section (`ml-notes.html`) under the `AI Research` tab.
 
 - **Category**: `AI Research`. Listed in `window.SITE_SECTIONS.ml.categories` in `script.js` and in `data-allowed-categories` on `ml-notes.html`; the tab sits after `LLM`. Always set `@category: AI Research`; keyword detection does not apply.
+- **Extra tag**: an AI Research note may also carry one existing related category as a tag, e.g. `tags: ['LLM']` in its `posts-data.js` entry. `category` stays `AI Research` (it decides the section, the post page chip link and prev/next); the tag adds the note to that tab on `ml-notes.html` and shows a second chip. Only use categories that already exist in the same section; don't invent new ones.
 - **Slug**: `ai-research-<topic-slug>`, e.g. `ai-research-continual-learning-and-catastrophic-forgetting`. Title stays `AI Research - <BaseTitle>`.
 - **Content**: open with the one-line conclusion, then sections by theme, a consensus / open questions section and a paper list (title link, year, direction). Note the survey date near the top, since the field moves fast. Paper reading notes on a single robotics paper go under Robotics instead.
 - Everything else follows the publishing workflow above.

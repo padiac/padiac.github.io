@@ -4,6 +4,7 @@ window.POSTS = [
     title: 'AI Research - 模型持续学习与灾难性遗忘: 2024-2026 研究进展',
     date: '2026-12-04T05:52:24Z',
     category: 'AI Research',
+    tags: ['LLM'],
     summary: '只用新数据继续训练, 全量和 LoRA 都会遗忘. 梳理 2024-2026 年进展: 遗忘由输出分布相对原模型的 KL 偏移决定, on-policy 训练加少量回放最有效, 稀疏记忆层是有前景的架构路线.'
   },
   {
