@@ -1,3 +1,5 @@
+参照论文: Yang Song, Diederik P. Kingma, [How to Train Your Energy-Based Models](https://arxiv.org/abs/2101.03288) (2021). 文中 "论文 (3)-(6) 式" 指这篇论文的公式编号.
+
 记号: 模型 $p_{\beta,\theta}(x) = e^{-\beta f_\theta(x)}/Z(\beta, \theta)$, 能量 $E_\theta(x) = \beta f_\theta(x)$, 数据集 $x_1, \dots, x_M$, 数据平均 $\bar f_\theta = \frac{1}{M}\sum_m f_\theta(x_m)$.
 
 ## 一. 目标函数: 数据和模型分开写
@@ -64,7 +66,7 @@ $$
 
 ### 用法 1: 对 $\beta$, 最大熵
 
-$D_{KL} \ge 0 \Rightarrow S(q) \le S(p)$ 对所有满足约束的 $q$ 成立. 所以 $p_{\beta^\ast}$ 是约束下熵最大的分布, 且 $g(\beta^\ast) = S(p_{\beta^\ast})$ 是 $g$ 的最小值.
+$D_{KL} \ge 0 \Rightarrow S(q) \le S(p)$ 对所有满足约束的 $q$ 成立. 所以 $p_{\beta^\ast}$ 是约束下熵最大的分布, 且 $g(\beta^\ast) = S(p_{\beta^\ast})$ 是 $g$ 的最小值: 核心等式的推导对任意 $\beta$ 都成立, 即 $D_{KL}(q \| p_\beta) = g(\beta) - S(q) \ge 0$, 取 $q = p_{\beta^\ast}$ 得 $g(\beta) \ge S(p_{\beta^\ast}) = g(\beta^\ast)$.
 
 ### 用法 2: 对 $\theta$, 拟合数据
 
@@ -248,7 +250,7 @@ $$
 
 - **必须按 $p_\theta$ 抽**, 不是均匀乱抽. 按 $p_\theta$ 抽时, 各状态出现的比例自动接近 $p_\theta(s)$, 故直接 $1/K$ 平均即可; 若均匀抽, 还得乘权重 $p_\theta(s)$, 又需要 $Z$.
 - 实际 $K$ 很小, 单轮估计有噪声, 多轮更新中大体抵消 (与 minibatch 同理).
-- 实际训练每轮也只取 $B_{\text{批}}$ 个数据点 (例如 64 个) 代替全部 $M$ 个估计 $A$, 即随机梯度下降. 全量时 $B_{\text{批}} = M$, 其他不变.
+- 实际训练每轮也只取 $M_{\text{批}}$ 个数据点 (例如 64 个) 代替全部 $M$ 个估计 $A$, 即随机梯度下降. 全量时 $M_{\text{批}} = M$, 其他不变.
 
 带样本的更新式:
 
@@ -266,7 +268,7 @@ $$
 
 $Z_\theta$ 只依赖 $\theta$, 不依赖 $x$. 对比 (3) 式: 对 $\theta$ 求导时 $\log Z$ 不消失.
 
-**(5) 式的意义**: 计算上直接写 $-\nabla_x E_\theta$ 就够了. 它的作用是把两件事接起来: Langevin 是对**任意**分布都成立的通用采样算法, 只需要 $\nabla_x \log p$ (称为 score); (5) 式说明对 EBM 这个量可算, 所以 Langevin 可直接用. (这也是第 4 节 score matching 和扩散模型的起点: 干脆直接学 score.)
+**(5) 式的意义**: 计算上直接写 $-\nabla_x E_\theta$ 就够了. 它的作用是把两件事接起来: Langevin 是对**任意**分布都成立的通用采样算法, 只需要 $\nabla_x \log p$ (称为 score); (5) 式说明对 EBM 这个量可算, 所以 Langevin 可直接用. (这也是论文第 4 节 score matching 和扩散模型的起点: 干脆直接学 score.)
 
 ### 7.2 (6) 式: Langevin 迭代
 
@@ -525,7 +527,7 @@ $$
 - 步长太小: 几乎全接受但挪得慢; 太大: 几乎全拒绝.
 - 快慢的关键是提议是否用上了 $p$ 的信息 (梯度, 条件分布, 近似分布). 用了信息的提议一般依赖当前位置, 来回不对称, 所以需要 MH 的修正因子.
 - 例子: MALA (梯度提议); Gibbs 采样 ($q = p(y_i \mid x_{-i})$, 接受比恒为 1, 是 MH 特例); 独立提议 $q(x \to y) = g(y)$.
-- 高维中盲目提议几乎总让能量升高, 步长须随维数急剧缩小 (随机游走 Metropolis 约 $d^{-1/2}$, MALA 约 $d^{-1/3}$).
+- 高维中盲目提议几乎总让能量升高, 步长须随维数急剧缩小 (随机游走 Metropolis 约 $d^{-1/2}$, MALA 约 $d^{-1/6}$; 换成方差就是 $d^{-1}$ 和 $d^{-1/3}$).
 
 ### 9.4 Metropolis 的小步长极限就是 Langevin
 
