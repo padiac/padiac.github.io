@@ -183,18 +183,31 @@ function renderPosts(posts) {
 (function initNotes() {
   const tabs = document.querySelectorAll('.tab');
   const all = loadPosts();
-  const allowedCategories = (document.body.dataset.allowedCategories || '')
-    .split(',')
-    .map((c) => c.trim())
-    .filter(Boolean);
+  const splitList = (value) =>
+    (value || '')
+      .split(',')
+      .map((c) => c.trim())
+      .filter(Boolean);
+  // data-allowed-categories may name a group, e.g. "@robotics" for window.ROBOTICS_CATEGORIES.
+  const groups = { '@robotics': window.ROBOTICS_CATEGORIES || [] };
+  const expand = (list) => list.flatMap((c) => groups[c] || [c]);
+  const allowedCategories = expand(splitList(document.body.dataset.allowedCategories));
   const scoped = allowedCategories.length
     ? all.filter((p) => allowedCategories.includes(p.category))
     : all;
 
+  // A tab normally matches one category; a group tab (data-categories) matches several.
+  const tabMatches = new Map();
+  tabs.forEach((btn) => {
+    const cat = btn.dataset.category;
+    tabMatches.set(cat, btn.dataset.categories ? expand(splitList(btn.dataset.categories)) : [cat]);
+  });
+  const inTab = (cat) => (p) => tabMatches.get(cat).includes(p.category);
+
   // Add counts to each tab; hide tabs with no notes.
   tabs.forEach((btn) => {
     const cat = btn.dataset.category;
-    const n = cat === 'all' ? scoped.length : scoped.filter((p) => p.category === cat).length;
+    const n = cat === 'all' ? scoped.length : scoped.filter(inTab(cat)).length;
     if (n === 0 && cat !== 'all') {
       btn.hidden = true;
       return;
@@ -210,7 +223,7 @@ function renderPosts(posts) {
   let currentCategory = tabCategories.includes(requested) ? requested : 'all';
 
   function filtered() {
-    return currentCategory === 'all' ? scoped : scoped.filter((p) => p.category === currentCategory);
+    return currentCategory === 'all' ? scoped : scoped.filter(inTab(currentCategory));
   }
 
   function select(category, updateUrl) {

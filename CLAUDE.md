@@ -67,6 +67,25 @@ When the user pastes raw Markdown to publish, execute all steps automatically:
 
 Prepend new entries (newest first). Preserve `window.POSTS = [ ... ];` wrapper.
 
+### AI Research Notes
+
+Survey-style write-ups on current AI research (literature reviews of a question, e.g. continual learning and catastrophic forgetting) live in the Machine Learning Notes section (`ml-notes.html`) under the `AI Research` tab.
+
+- **Category**: `AI Research`. Listed in `window.SITE_SECTIONS.ml.categories` in `script.js` and in `data-allowed-categories` on `ml-notes.html`; the tab sits after `LLM`. Always set `@category: AI Research`; keyword detection does not apply.
+- **Slug**: `ai-research-<topic-slug>`, e.g. `ai-research-continual-learning-and-catastrophic-forgetting`. Title stays `AI Research - <BaseTitle>`.
+- **Content**: open with the one-line conclusion, then sections by theme, a consensus / open questions section and a paper list (title link, year, direction). Note the survey date near the top, since the field moves fast. Paper reading notes on a single robotics paper go under Robotics instead.
+- Everything else follows the publishing workflow above.
+
+### Robotics Reading Notes
+
+Paper reading notes on robotics / embodied AI live in the Machine Learning Notes section (`ml-notes.html`), not on a page of their own.
+
+- **Categories** (one per area, each its own tab): `Robotics Foundations`, `Manipulation`, `Imitation Learning`, `Robot RL`, `Locomotion`, `Navigation`, `Robot Perception`, `VLA`, `World Models`, `Robot Data & Sim`, `HRI & Safety`, `Robotics Misc`. The list is `window.ROBOTICS_CATEGORIES` in `script.js`; the `Robotics` tab on `ml-notes.html` shows all of them. Tabs with no notes hide themselves.
+- **Adding an area**: add the name to `window.ROBOTICS_CATEGORIES` and add a matching `<button class="tab">` after the `Robotics` tab in `ml-notes.html`.
+- **Template**: `templates/robotics-paper-note.md` (paper info, one-line summary, background, method, results, why it matters, innovations, how to read key figures, own understanding, discussion log with [有意思] / [已理解] / [待深究], further reading). Always set `@category:` to one of the areas above; keyword detection does not apply.
+- **Slug**: `robotics-<area-lower-hyphen>-<paper-short-name>`, e.g. `robotics-imitation-learning-diffusion-policy`. Title stays `<Category> - <BaseTitle>`.
+- Everything else follows the publishing workflow above.
+
 ---
 
 ## Site Markdown Rules

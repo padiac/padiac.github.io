@@ -441,6 +441,16 @@ p { margin: 16px 0; }
   .tab.active { color: #0b1514; }
 }
 
+/* Group tab (e.g. Robotics): a small gap and a dashed edge set it apart from the single-category tabs. */
+.tab.tab-group {
+  margin-left: 12px;
+  border-style: dashed;
+}
+
+.tab.tab-group.active {
+  border-style: solid;
+}
+
 .year-group + .year-group {
   margin-top: 40px;
 }

@@ -1,5 +1,22 @@
 // Shared helpers for every page.
 
+// Robotics / embodied AI paper reading notes. Each area is its own category
+// (and its own tab on ml-notes.html); the "Robotics" tab shows all of them.
+window.ROBOTICS_CATEGORIES = [
+  'Robotics Foundations',
+  'Manipulation',
+  'Imitation Learning',
+  'Robot RL',
+  'Locomotion',
+  'Navigation',
+  'Robot Perception',
+  'VLA',
+  'World Models',
+  'Robot Data & Sim',
+  'HRI & Safety',
+  'Robotics Misc'
+];
+
 window.SITE_SECTIONS = {
   ml: {
     label: 'Machine Learning Notes',
@@ -13,7 +30,9 @@ window.SITE_SECTIONS = {
       'Flow Matching',
       'EBM',
       'LLM Engineering',
-      'LLM'
+      'LLM',
+      'AI Research',
+      ...window.ROBOTICS_CATEGORIES
     ]
   },
   coding: {
