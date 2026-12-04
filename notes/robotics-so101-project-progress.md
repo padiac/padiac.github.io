@@ -4,7 +4,7 @@ Since late August 2026 I have been training policies for an SO-101 robot arm wit
 
 ### Taking all 6 cubes out of the bowl
 
-[![SO-101 multi block test](https://img.youtube.com/vi/v5nwJXEzKRM/hqdefault.jpg)](https://www.youtube.com/watch?v=v5nwJXEzKRM)
+[![SO-101 multi block test](https://img.youtube.com/vi/v5nwJXEzKRM/maxresdefault.jpg)](https://www.youtube.com/watch?v=v5nwJXEzKRM)
 
 [YouTube: Lerobot SO-101 multi block test](https://www.youtube.com/watch?v=v5nwJXEzKRM)
 
@@ -12,7 +12,7 @@ The policy runs on its own, with no human intervention. In under 3 minutes it mo
 
 ### Putting a cube into the bowl
 
-[![SO-101 single block test](https://img.youtube.com/vi/unm050S0jWs/hqdefault.jpg)](https://www.youtube.com/watch?v=unm050S0jWs)
+[![SO-101 single block test](https://img.youtube.com/vi/unm050S0jWs/maxresdefault.jpg)](https://www.youtube.com/watch?v=unm050S0jWs)
 
 [YouTube: Lerobot SO-101 single block test](https://www.youtube.com/watch?v=unm050S0jWs)
 
