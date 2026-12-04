@@ -3,7 +3,7 @@
    ========================================================================== */
 :root {
   --font-ui: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
-  --font-read: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+  --font-read: 'Source Serif 4', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', Georgia, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 
   --bg-page: #fbfaf7;
