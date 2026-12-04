@@ -84,6 +84,7 @@ Survey-style write-ups on current AI research (literature reviews of a question,
 Paper reading notes on robotics / embodied AI live in the Machine Learning Notes section (`ml-notes.html`), not on a page of their own.
 
 - **Categories** (one per area, each its own tab): `Robotics Foundations`, `Manipulation`, `Imitation Learning`, `Robot RL`, `Locomotion`, `Navigation`, `Robot Perception`, `VLA`, `World Models`, `Robot Data & Sim`, `HRI & Safety`, `Robotics Misc`. The list is `window.ROBOTICS_CATEGORIES` in `script.js`; the `Robotics` tab on `ml-notes.html` shows all of them. Tabs with no notes hide themselves.
+- **Own robotics projects** (write-ups of my own robot work, not paper notes): category `Robotics`. It is the first entry of `window.ROBOTICS_CATEGORIES` but has no tab of its own; the posts show under the `Robotics` group tab with a `Robotics` chip. Slug `robotics-<project-short-name>`. Written in English.
 - **Adding an area**: add the name to `window.ROBOTICS_CATEGORIES` and add a matching `<button class="tab">` after the `Robotics` tab in `ml-notes.html`.
 - **Template**: `templates/robotics-paper-note.md` (paper info, one-line summary, background, method, results, why it matters, innovations, how to read key figures, own understanding, discussion log with [有意思] / [已理解] / [待深究], further reading). Always set `@category:` to one of the areas above; keyword detection does not apply.
 - **Slug**: `robotics-<area-lower-hyphen>-<paper-short-name>`, e.g. `robotics-imitation-learning-diffusion-policy`. Title stays `<Category> - <BaseTitle>`.

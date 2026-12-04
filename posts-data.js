@@ -1,10 +1,10 @@
 window.POSTS = [
   {
-    slug: 'robotics-imitation-learning-so101-project-progress',
-    title: 'Imitation Learning - SO-101 机械臂模仿学习: 项目进展',
+    slug: 'robotics-so101-project-progress',
+    title: 'Robotics - SO-101 Robot Arm: Project Progress',
     date: '2026-12-04T08:37:26Z',
-    category: 'Imitation Learning',
-    summary: '用 SO-101 机械臂和 LeRobot 从自己录的示范训练策略, 做成了放一个方块进碗和把碗里 6 个方块全部拿出来. 附两段实机视频和这几个月的主要经验.'
+    category: 'Robotics',
+    summary: 'Training policies for an SO-101 arm with LeRobot from my own teleoperated demos: putting a cube into a bowl and emptying a bowl of 6 cubes. Two real-robot videos and the main lessons so far.'
   },
   {
     slug: 'ebm-and-sampling-notes',

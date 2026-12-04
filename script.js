@@ -3,6 +3,7 @@
 // Robotics / embodied AI paper reading notes. Each area is its own category
 // (and its own tab on ml-notes.html); the "Robotics" tab shows all of them.
 window.ROBOTICS_CATEGORIES = [
+  'Robotics', // own robotics projects; no tab of its own, shown under the Robotics group tab
   'Robotics Foundations',
   'Manipulation',
   'Imitation Learning',
