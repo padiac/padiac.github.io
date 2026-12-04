@@ -1,5 +1,12 @@
 window.POSTS = [
   {
+    slug: 'ebm-mcmc-from-dart-throwing-to-detailed-balance',
+    title: 'EBM - MCMC 笔记: 从扔点到细致平衡',
+    date: '2026-12-04T07:17:27Z',
+    category: 'EBM',
+    summary: '能量模型的配分函数 Z 算不出来, 但两个状态的概率之比可以算. 从拒绝采样讲到 MCMC, 细致平衡, Metropolis 和 Langevin 动力学, 以及它们在 EBM 训练里的用法.'
+  },
+  {
     slug: 'ai-research-continual-learning-and-catastrophic-forgetting',
     title: 'AI Research - 模型持续学习与灾难性遗忘: 2024-2026 研究进展',
     date: '2026-12-04T05:52:24Z',
