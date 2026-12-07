@@ -1,6 +1,6 @@
 This note sketches simple patterns for chaining large language model prompts so that intermediate outputs stay structured and debuggable.
 
-## Core Pattern: Classify -> Extract -> Synthesize
+## Core Pattern: Classify → Extract → Synthesize
 
 1. **Classify:** Decide what branch or template should fire. Keep temperature low.
 2. **Extract:** Pull structured facts with a constrained format such as JSON.

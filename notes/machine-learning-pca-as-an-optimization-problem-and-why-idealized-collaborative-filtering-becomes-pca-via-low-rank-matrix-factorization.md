@@ -31,7 +31,7 @@ $$
 
 Note: If you prefer the unbiased estimator, replace $\frac{1}{n}$ by $\frac{1}{n-1}$. It does not change the PCA directions.
 
-## 2. PCA in 1D: "Maximize Projected Variance" -> Eigenvector
+## 2. PCA in 1D: "Maximize Projected Variance" → Eigenvector
 
 ### 2.1 Objective: maximize variance along a unit direction
 
@@ -418,7 +418,7 @@ $$
 ## 7. Summary of the Core Takeaways
 
 - PCA is an optimization problem with closed-form eigen solutions.
-- 1D PCA: $\max_{\Vert u \Vert_2 = 1} u^T \Sigma u$ -> top eigenvector of $\Sigma$; kD PCA: $\max_{U^T U = I_k} \operatorname{tr}(U^T \Sigma U)$ -> top-$k$ eigenvectors.
+- 1D PCA: $\max_{\Vert u \Vert_2 = 1} u^T \Sigma u$ → top eigenvector of $\Sigma$; kD PCA: $\max_{U^T U = I_k} \operatorname{tr}(U^T \Sigma U)$ → top-$k$ eigenvectors.
 - PCA is equivalent to minimizing reconstruction error $\min_{U^T U = I_k} \Vert Y - Y U U^T \Vert_F^2$ and to the best rank-$k$ approximation $\min_{\operatorname{rank}(\hat Y) \le k} \Vert Y - \hat Y \Vert_F^2$.
 - Idealized collaborative filtering with complete data and squared error solves the same low-rank approximation as truncated SVD on $R$.
 

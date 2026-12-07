@@ -332,7 +332,7 @@ class TimeSiren(nn.Module):
 
 This is a very simple time-embedding module:
 
-- Input `t` is a scalar per sample (normalized timestep) -> reshaped to `(B, 1)`.
+- Input `t` is a scalar per sample (normalized timestep) → reshaped to `(B, 1)`.
 - First linear layer without bias, then `sin` activation (SIREN-like flavor).
 - Second linear layer to produce a vector of size `emb_dim`.
 

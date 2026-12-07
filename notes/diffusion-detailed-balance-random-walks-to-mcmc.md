@@ -325,7 +325,7 @@ But this is an optional limit:
 
 ## 7. Unified view and summary
 
-1. **Random walk -> diffusion PDE**  
+1. **Random walk → diffusion PDE**  
    A symmetric nearest-neighbor walk with Brownian scaling $\Delta x^2 = 2D\Delta t$ gives, in the continuum limit, the diffusion equation (with optional reaction term). DMC explicitly uses this to represent ground-state wavefunctions as long-time limits of a branching random walk.
 2. **Single-walker probability vs density**  
    The single-walker probability $p(x,t\mid x_0,t_0)$ solves the diffusion PDE. An ensemble density $\rho(x,t) = \int \rho(x_0,t_0) p(x,t\mid x_0,t_0) dx_0$ solves the same PDE. DMC walkers are a Monte Carlo realization of $\rho$.

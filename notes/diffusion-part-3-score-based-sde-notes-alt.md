@@ -10,7 +10,7 @@ This note walks through the chain in Probabilistic Machine Learning ch.25: **CK 
   - Common form: $dx_t = -\tfrac12 \beta(t) x_t dt + \sqrt{\beta(t)} d\omega$, i.e. $g(t)=\sqrt{\beta(t)}$, $g^2(t)=\beta(t)$ (used below).
 - In Kramers–Moyal use $\Delta = x - y$ (new position minus old) so the FP first-order sign is $- \partial_x [A_1 p]$.
 
-## 1. CK -> Kramers-Moyal Expansion (weak / $\phi$ method)
+## 1. CK → Kramers-Moyal Expansion (weak / $\phi$ method)
 
 ### 1.1 Chapman-Kolmogorov Equation
 
@@ -85,7 +85,7 @@ $$
 \partial_t p(x,t) = \sum_{n=1}^{\infty} \frac{(-1)^n}{n!} \partial_x^n [ A_n(x,t) p(x,t) ]
 $$
 
-### 1.5 Diffusion-Scaling Assumption -> Truncate to 2nd Order -> Fokker-Planck
+### 1.5 Diffusion-Scaling Assumption → Truncate to 2nd Order → Fokker-Planck
 
 If the diffusion scaling assumption holds:
 
@@ -103,7 +103,7 @@ i.e. the 1D Fokker-Planck equation.
 
 ### 1.6 Relation to Random Walks: a Special Case of CK
 
-The CK -> Kramers-Moyal -> FP chain above is the same construction as in the [random-walk notes](https://padiac.github.io/post.html?slug=diffusion-detailed-balance-random-walks-to-mcmc) (see also [this one](https://padiac.github.io/post.html?slug=diffusion-random-walks-diffusion-mcmc-and-dmc)); only the transition kernel differs.
+The CK → Kramers-Moyal → FP chain above is the same construction as in the [random-walk notes](https://padiac.github.io/post.html?slug=diffusion-detailed-balance-random-walks-to-mcmc) (see also [this one](https://padiac.github.io/post.html?slug=diffusion-random-walks-diffusion-mcmc-and-dmc)); only the transition kernel differs.
 
 The one-step random-walk rule
 

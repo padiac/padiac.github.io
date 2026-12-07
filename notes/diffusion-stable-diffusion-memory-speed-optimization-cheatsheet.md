@@ -14,9 +14,9 @@ For Stable Diffusion inference, the main bottlenecks are:
 
 Most tricks are trading **one dimension** against another:
 
-- Less VRAM <-> more host-to-device transfers <-> slower.
-- Fewer tokens / lower resolution <-> faster <-> less detail.
-- Different attention implementations <-> same quality, but different speed and VRAM.
+- Less VRAM ↔ more host-to-device transfers ↔ slower.
+- Fewer tokens / lower resolution ↔ faster ↔ less detail.
+- Different attention implementations ↔ same quality, but different speed and VRAM.
 
 There is **no free lunch** except one: `xFormers` attention is almost always strictly better than the default implementation.
 
@@ -31,7 +31,7 @@ High-level comparison (qualitative, not exact numbers):
 | `enable_attention_slicing()` | lower (moderate) | slower | same | Split attention into chunks |
 | `xFormers` memory efficient attention | lower (moderate to large) | faster | same | More efficient attention kernels |
 | `enable_sequential_cpu_offload` | much lower | much slower | same | Move layers between CPU and GPU per step |
-| `enable_model_cpu_offload` | lower (large) | slower | same | Move entire modules CPU<->GPU when needed |
+| `enable_model_cpu_offload` | lower (large) | slower | same | Move entire modules CPU↔GPU when needed |
 | ToMe token merging | lower (moderate) | faster | slight loss | Merge similar tokens before attention |
 
 Legend:  
@@ -54,11 +54,11 @@ pipe.enable_attention_slicing()
 ### 3.2 Pros
 
 - **Moderate VRAM reduction** (often enough to avoid OOM at high resolutions).
-- **No change in math** -> exact same image quality as the original pipeline.
+- **No change in math** → exact same image quality as the original pipeline.
 
 ### 3.3 Cons
 
-- Each slice needs its own kernel calls and synchronization -> **slower** inference.
+- Each slice needs its own kernel calls and synchronization → **slower** inference.
 - Once you are already using `xFormers`, extra slicing may bring **little or no benefit** and may hurt speed.
 
 ### 3.4 When to use
@@ -83,7 +83,7 @@ pipe.enable_xformers_memory_efficient_attention()
 
 - **Less VRAM** usage than the stock implementation.
 - **Often faster** (sometimes significantly).
-- **Same mathematical result** -> no quality loss.
+- **Same mathematical result** → no quality loss.
 
 ### 4.3 Cons
 
@@ -133,7 +133,7 @@ pipe.enable_model_cpu_offload()
 ```
 
 - Similar to sequential offload but at a **coarser granularity**:
-  - Entire modules like **text encoder, UNet, VAE** are moved CPU<->GPU as needed, rather than each sub-layer.
+  - Entire modules like **text encoder, UNet, VAE** are moved CPU↔GPU as needed, rather than each sub-layer.
 - Offloads bigger blocks less frequently.
 
 ### 6.2 Pros
@@ -167,13 +167,13 @@ tomesd.apply_patch(pipe, ratio=0.5)
 
 ### 7.2 Pros
 
-- **Reduces attention complexity** -> potentially large **speedups**.
+- **Reduces attention complexity** → potentially large **speedups**.
 - Also reduces **attention-related memory usage**.
 - Very effective on high-resolution, high-token-count settings.
 
 ### 7.3 Cons
 
-- Some tokens are merged -> spatial detail is slightly lost.
+- Some tokens are merged → spatial detail is slightly lost.
 - On realistic photos (faces, hair, sharp edges), high merge ratios can cause **blur, loss of micro-structure, or artifacts**.
 - Exact behavior depends on ratio; 0.2-0.3 is usually gentle, 0.5 is aggressive.
 
@@ -200,7 +200,7 @@ It is tempting to enable **all** switches, but they are not additive:
    - If you already offload heavily, VRAM is no longer the main problem, so ToMe savings are less useful. You keep the quality loss but do not gain much.
 
 3. **Offload overhead dominates**  
-   - Once you start moving big modules or layers CPU<->GPU, PCIe transfer and CPU overhead often become the bottleneck.  
+   - Once you start moving big modules or layers CPU↔GPU, PCIe transfer and CPU overhead often become the bottleneck.  
    - Further micro-optimizing GPU attention (xFormers, ToMe) gives **diminishing returns** because GPU is no longer the main bottleneck.
 
 4. **Bottleneck principle**  

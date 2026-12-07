@@ -64,7 +64,7 @@ Text search uses this textual data as the document content to index.
 
 An inverted index maps:
 
-- **term -> list of documents that contain the term**
+- **term → list of documents that contain the term**
 
 Example:
 
@@ -106,7 +106,7 @@ This is exactly why many modern systems do **both**, then fuse.
 - **Normalization Form KD** = **Compatibility Decomposition**
 - It converts characters into a more canonical / comparable representation by:
   - decomposing combined forms into simpler components
-  - applying compatibility mappings (e.g., "ﬁ" ligature -> "fi")
+  - applying compatibility mappings (e.g., "ﬁ" ligature → "fi")
 
 ### 3.1 Why it matters in search / NLP pipelines
 
@@ -130,7 +130,7 @@ Often you will see:
 
 For search, this reduces "surface-form noise" and improves recall.
 
-## 4) Token -> ID: Lookup Table (LUT) vs Hashing - what is the _real_ difference?
+## 4) Token → ID: Lookup Table (LUT) vs Hashing - what is the _real_ difference?
 
 You asked: "If collisions happen, doesn't hashing become unusable?"
 This is the right skepticism. The answer is: hashing is used when you accept a controlled amount of information loss in exchange for scalability.
@@ -141,7 +141,7 @@ This is the right skepticism. The answer is: hashing is used when you accept a c
 
 - Pros:
   - No collisions: each token maps to a unique ID
-  - Can invert: ID -> token is possible (useful for debugging/interpretability)
+  - Can invert: ID → token is possible (useful for debugging/interpretability)
 - Cons:
   - Vocabulary building and storage cost
   - Out-of-vocabulary (OOV) tokens need special handling (`[UNK]`)
@@ -160,7 +160,7 @@ This is the right skepticism. The answer is: hashing is used when you accept a c
   - Extremely scalable for very large / dynamic vocabularies
 - Cons:
   - Collisions: different tokens can land in the same bucket
-  - ID -> token inversion is not possible
+  - ID → token inversion is not possible
   - Collisions introduce noise in the representation
 
 ### 4.3 If collisions exist, why is hashing still useful?
@@ -188,7 +188,7 @@ Hashing is reasonable when:
 
 Hashing is risky when:
 
-- you need interpretability (ID -> token)
+- you need interpretability (ID → token)
 - collisions would confuse critical tokens (e.g., safety keywords)
 - M must be small due to resource constraints
 
@@ -253,8 +253,8 @@ The goal is to represent each video as a vector in an embedding space for retrie
 Steps:
 
 1. preprocess + sample frames
-2. run an image/frame encoder per frame -> frame embeddings
-3. aggregate frame embeddings -> video embedding
+2. run an image/frame encoder per frame → frame embeddings
+3. aggregate frame embeddings → video embedding
    - average, max, attention pooling, temporal model, etc.
 
 Why it dominates large-scale retrieval:
@@ -352,7 +352,7 @@ When a video is uploaded (or periodically reprocessed):
 At query time:
 
 - encode the query (text embedding)
-- nearest neighbor search in vector index -> candidate videos
+- nearest neighbor search in vector index → candidate videos
 
 ### 8.2 Text indexing pipeline (inverted index)
 
@@ -373,15 +373,15 @@ If many creators do not provide tags:
 
 - an auto-tagger model can generate tags from video content
 - these tags improve text search recall
-- but tags can be noisy -> still useful as weak signals
+- but tags can be noisy → still useful as weak signals
 
 ## 9) Putting it all together: end-to-end flow (high level)
 
 **Offline / indexing**
 
 1. Video upload
-2. Video pipeline produces a video embedding -> vector index
-3. Text pipeline indexes title/tags/transcript -> inverted index
+2. Video pipeline produces a video embedding → vector index
+3. Text pipeline indexes title/tags/transcript → inverted index
 
 **Online / serving**
 

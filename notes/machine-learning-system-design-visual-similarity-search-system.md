@@ -18,7 +18,7 @@ Typical pipeline:
 
 Even if the architecture was designed for classification, we often use it as an encoder:
 
-- Input image -> deep network -> embedding vector
+- Input image → deep network → embedding vector
 - Then do nearest neighbor search in embedding space
 
 So yes, it feels like latent representation or compression (as in VAE), but:
@@ -126,7 +126,7 @@ So: ranking is what matters; absolute score scale usually does not.
 
 In ranking, we evaluate lists like:
 
-- One query image -> one ranked list of candidates
+- One query image → one ranked list of candidates
 
 Ground truth provides either:
 

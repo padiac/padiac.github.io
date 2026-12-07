@@ -1,4 +1,4 @@
-这份笔记推导了Probabilistic Machine Learning 第二十五章的部分内容，把「CK -> Kramers-Moyal -> Fokker-Planck -> 前向/反向 SDE -> Probability Flow ODE -> DDPM 里的 Murphy 公式」串成一条自洽的链。
+这份笔记推导了Probabilistic Machine Learning 第二十五章的部分内容，把「CK → Kramers-Moyal → Fokker-Planck → 前向/反向 SDE → Probability Flow ODE → DDPM 里的 Murphy 公式」串成一条自洽的链。
 
 ## 0. 记号约定
 
@@ -11,7 +11,7 @@
 - Kramers-Moyal 采用 $\Delta = x - y$（新位置减旧位置），保证 FP 一阶项符号为 $- \partial_x [A_1 p]$。
 
 
-## 1. CK -> Kramers–Moyal 展开（weak / $\phi$ 方法）
+## 1. CK → Kramers–Moyal 展开（weak / $\phi$ 方法）
 
 ### 1.1 Chapman–Kolmogorov 方程
 
@@ -86,7 +86,7 @@ $$
 \partial_t p(x,t) = \sum_{n=1}^{\infty} \frac{(-1)^n}{n!} \partial_x^n [ A_n(x,t) p(x,t) ]
 $$
 
-### 1.5 扩散缩放假设 -> 截到二阶得 Fokker–Planck
+### 1.5 扩散缩放假设 → 截到二阶得 Fokker–Planck
 
 若满足扩散缩放假设
 
@@ -104,7 +104,7 @@ $$
 
 ### 1.6 与随机行走的关系：CK 的一个特例
 
-前面这套 CK -> Kramers-Moyal -> FP 的推导，和[随机行走那两篇](https://padiac.github.io/post.html?slug=diffusion-detailed-balance-random-walks-to-mcmc)（另见[这一篇](https://padiac.github.io/post.html?slug=diffusion-random-walks-diffusion-mcmc-and-dmc)）其实是同一件事，只是转移核不同。
+前面这套 CK → Kramers-Moyal → FP 的推导，和[随机行走那两篇](https://padiac.github.io/post.html?slug=diffusion-detailed-balance-random-walks-to-mcmc)（另见[这一篇](https://padiac.github.io/post.html?slug=diffusion-random-walks-diffusion-mcmc-and-dmc)）其实是同一件事，只是转移核不同。
 
 随机行走的一步规则
 
@@ -808,7 +808,7 @@ $$
 x_{t-1} = x_t + \tfrac12 \beta(t) [x_t + 2 s_\theta(x_t,t)] \Delta t + \beta(t) \sqrt{\Delta t} \varepsilon_t
 $$
 
-## 7. 再做 FP -> ODE：反向 Probability Flow ODE（25.54, 25.55）
+## 7. 再做 FP → ODE：反向 Probability Flow ODE（25.54, 25.55）
 
 ### 7.1 反向 SDE 的 FP
 
@@ -856,18 +856,18 @@ $$
 
 采样可选：只用 ODE（确定性），只用 SDE（全随机），或 ODE + 轻微 Langevin。 -->
 
-## 9. 总结：SDE <-> FP <-> ODE <-> 时间反转一览
+## 9. 总结：SDE ↔ FP ↔ ODE ↔ 时间反转一览
 
 - CK：$p(x,t+\Delta t) = \int T(x,t+\Delta t \mid y,t) p(y,t) dy$。
 - 换元 $\Delta = x-y$，泰勒展开，定义 $M_n,A_n$。
 - Kramers-Moyal：$\partial_t p = \sum_{n\ge1} (-1)^n/n! \partial_x^n[A_n p]$。
 - 扩散缩放假设截断高阶，得 FP：$\partial_t p = -\partial_x[A_1 p] + \tfrac12 \partial_x^2[A_2 p]$。
-- Itô 对应：$A_1=a, A_2=b^2$ -> SDE $dx = a dt + b dW$。
-- 连续性方程：$\partial_t p = -\nabla \cdot (h p)$ <-> $dx = h dt$。
+- Itô 对应：$A_1=a, A_2=b^2$ → SDE $dx = a dt + b dW$。
+- 连续性方程：$\partial_t p = -\nabla \cdot (h p)$ ↔ $dx = h dt$。
 - 前向 SDE FP：$-\nabla \cdot (f p) + \tfrac12 g^2 \Delta p$，写成 PF ODE：$dx = [f - \tfrac12 g^2 \nabla \log p] dt$（25.47）。
 - Anderson 时间反转：反向 SDE $dx = [f - g^2 \nabla \log q_t] dt + g dW$（25.49）。
-- DDPM 前向 $f=-\tfrac12 \beta x, g=\beta$ -> 反向 SDE（25.50）；用 $s_\theta$ 得可实现版（25.52）。
-- 再 FP->ODE：扩散项“吃掉一半 score”，反向 PF ODE $dx = [f - \tfrac12 g^2 s_\theta] dt$（25.54），代入 DDPM 得 $dx = -\tfrac12 \beta(t)[x + s_\theta] dt$（25.55）。
+- DDPM 前向 $f=-\tfrac12 \beta x, g=\beta$ → 反向 SDE（25.50）；用 $s_\theta$ 得可实现版（25.52）。
+- 再 FP → ODE：扩散项“吃掉一半 score”，反向 PF ODE $dx = [f - \tfrac12 g^2 s_\theta] dt$（25.54），代入 DDPM 得 $dx = -\tfrac12 \beta(t)[x + s_\theta] dt$（25.55）。
 - 反向 SDE 可视为 ODE + Langevin 噪声（25.57）。
 
 全链条由起始方向约定 $\Delta = x - y$ 与 Itô FP 对应关系固定，所有符号、负号、系数均从此推得。

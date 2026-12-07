@@ -22,7 +22,7 @@ The first task that worked: a yellow cube is placed at different spots on the ta
 
 - **Arms**: a pair of SO-101 arms. I move the leader arm by hand and the follower copies it. During recording a person drives the leader; at deployment the policy drives the follower directly.
 - **Cameras**: two, one looking down from above the table and one on the wrist, at 30 fps.
-- **Pipeline**: record teleoperated demonstrations -> trim the still segments at the start and end -> train in WSL on a single consumer GPU (usually 100k steps, one night) -> deploy on the real robot from Windows.
+- **Pipeline**: record teleoperated demonstrations → trim the still segments at the start and end → train in WSL on a single consumer GPU (usually 100k steps, one night) → deploy on the real robot from Windows.
 - **Tooling around it**: before every run the arm is homed to the same start pose as in the demonstrations; every real-robot run is recorded for frame-by-frame analysis afterwards; every long training job has scheduled checkpoints so it can be resumed if it dies.
 
 ## Tasks and data

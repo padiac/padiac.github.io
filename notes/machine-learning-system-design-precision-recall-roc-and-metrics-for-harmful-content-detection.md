@@ -48,13 +48,13 @@ Typical behavior:
 
 - **Very high threshold**
   - Almost nothing flagged
-  - Recall -> 0
+  - Recall → 0
   - Precision can be ill-defined or treated as 1 by convention
 
 - **Very low threshold**
   - Everything flagged
-  - Recall -> 1
-  - Precision -> prevalence of the positive class
+  - Recall → 1
+  - Precision → prevalence of the positive class
 
 Key point:
 

@@ -66,8 +66,8 @@ This provides mathematical rigor and consistency.
 
 ## 5. Closing the Loop
 
-You are reasoning "empirical -> theoretical."
-Mathematical probability reasons "theoretical -> empirical."
+You are reasoning "empirical → theoretical."
+Mathematical probability reasons "theoretical → empirical."
 They meet perfectly at the Law of Large Numbers:
 
 $$
@@ -83,5 +83,5 @@ The first line is the **definition**, and the second is the **theorem** that con
 
 > In the infinite limit, they are indeed equivalent.
 > Theoretically, however, the **distribution is the starting point**, and the **empirical average** is its approximation.
-> Your intuition ("more samples -> closer to the true distribution") is exactly the **Law of Large Numbers**, which holds because we assume the theoretical distribution exists.
+> Your intuition ("more samples → closer to the true distribution") is exactly the **Law of Large Numbers**, which holds because we assume the theoretical distribution exists.
 

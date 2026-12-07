@@ -161,9 +161,9 @@ We can still interpret the final cross-entropy as the negative log-likelihood of
 
 Maximum likelihood unifies classical models:
 
-- Gaussian noise -> least squares.
-- Bernoulli trials -> cross-entropy.
-- Poisson events -> count regression.
+- Gaussian noise → least squares.
+- Bernoulli trials → cross-entropy.
+- Poisson events → count regression.
 
 For deep learning, it becomes a language of convenience: a way to define differentiable losses rather than to describe data-generating processes. This explains the intuitive dissatisfaction that the Bernoulli explanation does not deliver new knowledge; it merely restates the optimization rule.
 

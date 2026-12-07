@@ -1,6 +1,6 @@
 # Regression, Bayesian Inference, and Machine Learning: A Unified Lineage
 
-## 1. Linear Regression <-> Machine Learning
+## 1. Linear Regression ↔ Machine Learning
 
 **OLS as the baseline.**
 Ordinary Least Squares (OLS) is the foundation of linear models; machine learning (ML) treats it as a strong baseline. Feature engineering, interaction terms, and nonlinear transforms (log, spline, piecewise) all stem from this lineage.
@@ -8,12 +8,12 @@ Ordinary Least Squares (OLS) is the foundation of linear models; machine learnin
 **Regularization as structural preference.**
 Ridge and Lasso are equivalent to L2 and L1 regularization in ML; in Bayesian form, they correspond to Gaussian and Laplace priors (see next section).
 
-**Diagnostics -> Generalization.**
+**Diagnostics → Generalization.**
 Residual plots, heteroskedasticity, and autocorrelation translate to ML data cleaning, leakage detection, drift monitoring, and robustness evaluation.
 
 ---
 
-## 2. Linear Regression <-> Bayesian Inference
+## 2. Linear Regression ↔ Bayesian Inference
 
 **Ridge ~ Gaussian prior**
 
