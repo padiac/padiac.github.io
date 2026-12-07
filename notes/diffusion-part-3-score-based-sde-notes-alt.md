@@ -4,10 +4,10 @@ This note walks through the chain in Probabilistic Machine Learning ch.25: **CK 
 
 - Write a single coordinate $x$; in higher dims replace $\partial_x$ with $\nabla_x$, Laplacian with $\Delta_x$.
 - Density $p_t(x)$ denotes the density of $X_t$.
-- Forward Itô SDE: $dx_t = a(x_t,t) dt + b(x_t,t) d\omega$.
+- Forward Itô SDE: $dx_t = a(x_t,t) dt + b(x_t,t) dW$.
 - For DDPM:  
-  - Forward SDE: $dx_t = f(x_t,t) dt + g(t) d\omega$  
-  - Common form: $dx_t = -\tfrac12 \beta(t) x_t dt + \sqrt{\beta(t)} d\omega$, i.e. $g(t)=\sqrt{\beta(t)}$, $g^2(t)=\beta(t)$ (used below).
+  - Forward SDE: $dx_t = f(x_t,t) dt + g(t) dW$  
+  - Common form: $dx_t = -\tfrac12 \beta(t) x_t dt + \sqrt{\beta(t)} dW$, i.e. $g(t)=\sqrt{\beta(t)}$, $g^2(t)=\beta(t)$ (used below).
 - In Kramers–Moyal use $\Delta = x - y$ (new position minus old) so the FP first-order sign is $- \partial_x [A_1 p]$.
 
 ## 1. CK → Kramers-Moyal Expansion (weak / $\phi$ method)
@@ -132,47 +132,64 @@ Finally, the diffusion-scaling assumption $E[(\Delta X)^2] = O(\Delta t)$ of sec
 
 ## 2. Fokker–Planck and Itô SDE
 
-For SDE $dx_t = a(x_t,t) dt + b(x_t,t) d\omega$:
-
-Consider 1D Itô SDE
+Consider the 1D Itô SDE
 
 $$
-dx_t = a(x_t,t) dt + b(x_t,t) d\omega.
+dX_t = a(X_t,t)\,dt + b(X_t,t)\,dW_t.
 $$
 
-Small-step increment
+Below we start from the SDE, compute its conditional moments step by step, and plug them into the Kramers–Moyal coefficients of Section 1.
+
+**Step 1: meaning of the SDE.** The notation above means that over a small step $\Delta t$ the increment satisfies
 
 $$
-\Delta X = X_{t+\Delta t} - X_t.
+\Delta X = a(X_t,t)\,\Delta t + b(X_t,t)\,\Delta W + (\text{higher order}),
+\qquad \Delta X := X_{t+\Delta t} - X_t,\quad \Delta W := W_{t+\Delta t} - W_t .
 $$
 
-By definition of an Itô process:
+**Step 2: properties of $\Delta W$.** From the definition of Brownian motion:
 
-### (1) First Conditional Moment
+- mean zero;
+- variance $\Delta t$: increments over non-overlapping intervals are independent, so variances add and the variance is proportional to the interval length (see the diffusion scaling in Section 1.2 of the random-walk note);
+- independent of $X_t$: $X_t$ depends only on the noise before $t$, while $\Delta W$ is the noise after $t$.
 
-$$
-E[\Delta X \mid X_t=x] = a(x,t) \Delta t + o(\Delta t).
-$$
-
-### (2) Second Conditional Moment
+Hence
 
 $$
-E[(\Delta X)^2 \mid X_t=x] = b(x,t)^2 \Delta t + o(\Delta t).
+\Delta W = \sqrt{\Delta t}\,\varepsilon, \qquad \varepsilon \sim \mathcal N(0,1).
 $$
 
-From Kramers–Moyal definition
+**Step 3: first conditional moment.** Take the conditional expectation of Step 1 given $X_t=x$. Then $a,b$ are evaluated at $x$ and are constants; $\Delta W$ is independent of $X_t$ with mean zero:
+
+$$
+E[\Delta X \mid X_t=x] = a(x,t)\,\Delta t + b(x,t)\cdot 0 = a(x,t)\,\Delta t + o(\Delta t).
+$$
+
+**Step 4: second conditional moment.** Square Step 1 and take the expectation. The cross term is linear in $\Delta W$ and has zero mean; the noise term gives the variance $\Delta t$:
+
+$$
+E[(\Delta X)^2 \mid X_t=x] = a^2\Delta t^2 + 2ab\,\Delta t\cdot 0 + b(x,t)^2\,\Delta t = b(x,t)^2\,\Delta t + o(\Delta t).
+$$
+
+**Step 5: third order and higher.** Every term in the expansion is at least of order $\Delta t^{3/2}$; the leading one is $b^n E[(\Delta W)^n] = b^n \Delta t^{n/2} E[\varepsilon^n]$, so
+
+$$
+E[(\Delta X)^n \mid X_t=x] = O(\Delta t^{n/2}), \qquad n \ge 3 .
+$$
+
+**Step 6: Kramers–Moyal coefficients.** By definition
 
 $$
 A_n(x,t) := \lim_{\Delta t\to 0} \frac{1}{\Delta t} E[(\Delta X)^n\mid X_t=x],
 $$
 
-plugging above gives
+and Steps 3 to 5 give
 
 $$
-A_1(x,t) = a(x,t), \qquad A_2(x,t) = b(x,t)^2.
+A_1(x,t) = a(x,t), \qquad A_2(x,t) = b(x,t)^2, \qquad A_{n}(x,t) = 0 \ (n\ge 3).
 $$
 
-Under the diffusion truncation ($A_{n\ge 3}=0$), Kramers–Moyal to 2nd order yields FP:
+Note that the vanishing of the higher coefficients is not an extra assumption here; it follows directly from $\Delta W \propto \sqrt{\Delta t}$: the SDE satisfies exactly the diffusion scaling of Section 1.5. Kramers–Moyal truncates at second order and gives the 1D Fokker–Planck equation:
 
 $$
 \partial_t p(x,t) = -\partial_x\big[a(x,t) p(x,t)\big] + \frac12 \partial_x^2 \big[b(x,t)^2 p(x,t)\big].
@@ -277,7 +294,7 @@ $$
 
 ## 4. Probability Flow ODE of the Forward SDE (Murphy 25.47)
 
-Forward SDE $dx_t = f(x_t,t) dt + g(t) d\omega$ has FP
+Forward SDE $dx_t = f(x_t,t) dt + g(t) dW$ has FP
 
 $$
 \partial_t p_t = -\nabla \cdot (f p_t) + \tfrac12 g(t)^2 \Delta_x p_t
@@ -305,7 +322,7 @@ Starting from the forward SDE, there exists a “time-reversed” SDE whose drif
 Consider the forward Itô SDE
 
 $$
-dx_t = f(x_t,t) dt + g(t) d\omega,
+dx_t = f(x_t,t) dt + g(t) dW,
 \qquad t \in [0,T].
 $$
 
@@ -370,13 +387,13 @@ In the continuous-time limit, the above idea can be made rigorous via Anderson's
 Suppose $X_t$ satisfies the forward SDE
  
 $$
-  dx_t = f(x_t,t) dt + g(t) d\omega, \qquad t \in [0,T],
+  dx_t = f(x_t,t) dt + g(t) dW, \qquad t \in [0,T],
 $$
  
 with marginal density $q_t(x)$. Then define the “time-reversal process” $Y_\tau = X_{T-\tau}$. One can prove that $Y_t$ also satisfies an Itô SDE of the form
  
  $$
-  dx_t = \big[ f(x,t) - g(t)^2 \nabla_x \log q_t(x) \big] dt + g(t) d\omega,
+  dx_t = \big[ f(x,t) - g(t)^2 \nabla_x \log q_t(x) \big] dt + g(t) dW,
  $$
  
 where $W_t$ is the “reverse” Wiener process.
@@ -424,7 +441,7 @@ flowchart TD
 Discrete DDPM noising converges to the continuous SDE
 
 $$
-dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} d\omega.
+dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} dW.
 $$
 
 Here
@@ -439,13 +456,13 @@ Plug $f,g$ into Anderson’s reverse SDE:
 Forward:
 
 $$
-dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} d\omega.
+dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} dW.
 $$
 
 With marginals $q_t(x)$, the reverse SDE is
 
 $$
-dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) \nabla_{x_t} \log q_t(x_t) \right] dt + \sqrt{\beta(t)} d\omega.
+dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) \nabla_{x_t} \log q_t(x_t) \right] dt + \sqrt{\beta(t)} dW.
 $$
 
 Drift = original linear term $ -\tfrac12 \beta(t) x_t $ plus a score correction $ -\beta(t) \nabla_{x_t} \log q_t(x_t) $.
@@ -461,13 +478,13 @@ $$
 Replace the score to get the implementable reverse SDE:
 
 $$
-dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) s_\theta(x_t,t) \right] dt + \sqrt{\beta(t)} d\omega.
+dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) s_\theta(x_t,t) \right] dt + \sqrt{\beta(t)} dW.
 $$
 
 Or compactly
 
 $$
-dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \sqrt{\beta(t)} d\omega.
+dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \sqrt{\beta(t)} dW.
 $$
 
 This is Murphy Eq. (25.52).
@@ -477,7 +494,7 @@ This is Murphy Eq. (25.52).
 For general SDE
 
 $$
-dx_t = \mu(x_t,t) dt + \sigma(t) d\omega,
+dx_t = \mu(x_t,t) dt + \sigma(t) dW,
 $$
 
 Euler–Maruyama with step $\Delta t$ gives
@@ -519,7 +536,7 @@ Here the logic mirrors “forward SDE → FP → probability flow ODE,” but fo
 Start from the reverse SDE (with $s_\theta$):
 
 $$
-dx_t = \big[ f(x_t,t) - g(t)^2 s_\theta(x_t,t) \big] dt + g(t) d\omega.
+dx_t = \big[ f(x_t,t) - g(t)^2 s_\theta(x_t,t) \big] dt + g(t) dW.
 $$
 
 Write abstractly:
@@ -668,13 +685,13 @@ The reverse SDE can be split into a probability-flow ODE part plus a score-align
 Recall reverse SDE with $s_\theta$:
 
 $$
-dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \beta(t) d\omega.
+dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \beta(t) dW.
 $$
 
 Expand:
 
 $$
-dx_t = -\frac{1}{2} \beta(t) \big[ x_t + s_\theta(x_t,t) \big] dt - \frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) d\omega.
+dx_t = -\frac{1}{2} \beta(t) \big[ x_t + s_\theta(x_t,t) \big] dt - \frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) dW.
 $$
 
 ### 8.2 Identify ODE vs Langevin Parts
@@ -692,7 +709,7 @@ Split as:
 - Remaining terms
 
   $$
-  -\frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) d\omega
+  -\frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) dW
   $$
 
   form a Langevin step along the score direction plus Gaussian noise.

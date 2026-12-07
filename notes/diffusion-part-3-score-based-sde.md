@@ -4,10 +4,10 @@
 
 - 只写一维标量 $x$，多维只需把导数换成 $\nabla_x$，拉普拉斯换成 $\Delta_x$。
 - 密度：$p_t(x)$ 表示 $X_t$ 的密度。
-- 前向 Itô SDE 统一写成 $dx_t = a(x_t,t) dt + b(x_t,t) d\omega$。
+- 前向 Itô SDE 统一写成 $dx_t = a(x_t,t) dt + b(x_t,t) dW$。
 - 对 DDPM：
-  - 前向 SDE：$dx_t = f(x_t,t) dt + g(t) d\omega$。
-  - 常用形式：$dx_t = -\tfrac12 \beta(t) x_t dt + \sqrt{\beta(t)} d\omega$，即 $g(t)=\sqrt{\beta(t)}$，$g^2(t)=\beta(t)$（本笔记内部保持这一版）。
+  - 前向 SDE：$dx_t = f(x_t,t) dt + g(t) dW$。
+  - 常用形式：$dx_t = -\tfrac12 \beta(t) x_t dt + \sqrt{\beta(t)} dW$，即 $g(t)=\sqrt{\beta(t)}$，$g^2(t)=\beta(t)$（本笔记内部保持这一版）。
 - Kramers-Moyal 采用 $\Delta = x - y$（新位置减旧位置），保证 FP 一阶项符号为 $- \partial_x [A_1 p]$。
 
 
@@ -137,47 +137,64 @@ $$ \frac{m_0 p - p}{\Delta t} = -\mu p $$
 
 ## 2. Fokker-Planck 与 Itô SDE
 
-对 SDE $dx_t = a(x_t,t) dt + b(x_t,t) d\omega$，有
-
 我们考虑一维的 Itô SDE：
 
 $$
-dx_t = a(x_t,t) dt + b(x_t,t) d\omega.
+dX_t = a(X_t,t)\,dt + b(X_t,t)\,dW_t.
 $$
 
-令小时间步的增量为
+下面从 SDE 出发，一步步算出它的条件矩，再代入第 1 节的 Kramers–Moyal 系数。
+
+**第 1 步：SDE 的含义。** 上面的记号的意思是：在一小步 $\Delta t$ 上，增量满足
 
 $$
-\Delta X = X_{t+\Delta t} - X_t.
+\Delta X = a(X_t,t)\,\Delta t + b(X_t,t)\,\Delta W + (\text{高阶小量}),
+\qquad \Delta X := X_{t+\Delta t} - X_t,\quad \Delta W := W_{t+\Delta t} - W_t .
 $$
 
-根据 Itô 过程的定义，有：
+**第 2 步：$\Delta W$ 的性质。** 来自布朗运动的定义：
 
-### (1) 一阶条件期望
+- 均值为零；
+- 方差为 $\Delta t$：不重叠时间段上的增量独立，方差相加，所以方差正比于时间长度（见随机游走笔记 1.2 节的扩散缩放）；
+- 与 $X_t$ 独立：$X_t$ 只依赖 $t$ 之前的噪声，$\Delta W$ 是 $t$ 之后的噪声。
 
-$$
-E[\Delta X \mid X_t=x] = a(x,t) \Delta t + o(\Delta t).
-$$
-
-### (2) 二阶条件期望
+所以
 
 $$
-E[(\Delta X)^2 \mid X_t=x] = b(x,t)^2 \Delta t + o(\Delta t).
+\Delta W = \sqrt{\Delta t}\,\varepsilon, \qquad \varepsilon \sim \mathcal N(0,1).
 $$
 
-按照 Kramers–Moyal 系列的定义
+**第 3 步：一阶条件期望。** 对第 1 步的等式取给定 $X_t=x$ 的条件期望。此时 $a,b$ 在 $x$ 处取值，是常数；$\Delta W$ 与 $X_t$ 独立且均值为零：
+
+$$
+E[\Delta X \mid X_t=x] = a(x,t)\,\Delta t + b(x,t)\cdot 0 = a(x,t)\,\Delta t + o(\Delta t).
+$$
+
+**第 4 步：二阶条件期望。** 把第 1 步的等式平方再取期望。交叉项含 $\Delta W$ 的一次方，期望为零；噪声项给出方差 $\Delta t$：
+
+$$
+E[(\Delta X)^2 \mid X_t=x] = a^2\Delta t^2 + 2ab\,\Delta t\cdot 0 + b(x,t)^2\,\Delta t = b(x,t)^2\,\Delta t + o(\Delta t).
+$$
+
+**第 5 步：三阶及以上。** 展开后每一项至少是 $\Delta t^{3/2}$ 量级，主导项是 $b^n E[(\Delta W)^n] = b^n \Delta t^{n/2} E[\varepsilon^n]$，所以
+
+$$
+E[(\Delta X)^n \mid X_t=x] = O(\Delta t^{n/2}), \qquad n \ge 3 .
+$$
+
+**第 6 步：代入 Kramers–Moyal 系数。** 按定义
 
 $$
 A_n(x,t) := \lim_{\Delta t\to 0} \frac{1}{\Delta t} E[(\Delta X)^n\mid X_t=x],
 $$
 
-带入上面的两个式子，得到
+由第 3 到第 5 步得到
 
 $$
-A_1(x,t) = a(x,t), \qquad A_2(x,t) = b(x,t)^2.
+A_1(x,t) = a(x,t), \qquad A_2(x,t) = b(x,t)^2, \qquad A_{n}(x,t) = 0 \ (n\ge 3).
 $$
 
-在扩散极限假设下（所有三阶及以上的 $A_{n\ge 3}=0$），Kramers–Moyal 展开截断为二阶，得到一维 Fokker–Planck 方程：
+注意三阶以上为零在这里不是额外假设，而是由 $\Delta W \propto \sqrt{\Delta t}$ 直接算出来的：SDE 正好满足 1.5 节的扩散缩放。Kramers–Moyal 展开截断为二阶，得到一维 Fokker–Planck 方程：
 
 $$
 \partial_t p(x,t) = -\partial_x\big[a(x,t) p(x,t)\big] + \frac12 \partial_x^2 \big[b(x,t)^2 p(x,t)\big].
@@ -294,7 +311,7 @@ $$
 
 ## 4. 前向 SDE 的 Probability Flow ODE（Murphy 25.47）
 
-前向 SDE：$dx_t = f(x_t,t) dt + g(t) d\omega$，对应 FP
+前向 SDE：$dx_t = f(x_t,t) dt + g(t) dW$，对应 FP
 
 $$
 \partial_t p_t = -\nabla \cdot (f p_t) + \tfrac12 g(t)^2 \Delta_x p_t
@@ -321,7 +338,7 @@ $$
 考虑正向 Itô SDE
 
 $$
-dx_t = f(x_t,t) dt + g(t) d\omega,
+dx_t = f(x_t,t) dt + g(t) dW,
 \qquad t \in [0,T].
 $$
 
@@ -386,13 +403,13 @@ $$
 设 $X_t$ 满足正向 SDE
  
 $$
-  dx_t = f(x_t,t) dt + g(t) d\omega, \qquad t \in [0,T],
+  dx_t = f(x_t,t) dt + g(t) dW, \qquad t \in [0,T],
 $$
  
  边缘密度为 $q_t(x)$。那么，定义“时间反转过程” $Y_\tau = X_{T-\tau}$，可以证明 $Y_t$ 也满足一个 Itô SDE，其形式为
  
  $$
-  dx_t = \big[ f(x,t) - g(t)^2 \nabla_x \log q_t(x) \big] dt + g(t) d\omega,
+  dx_t = \big[ f(x,t) - g(t)^2 \nabla_x \log q_t(x) \big] dt + g(t) dW,
  $$
  
 其中 $W_t$ 是“反向”的 Wiener 过程。
@@ -446,7 +463,7 @@ DDPM 中的前向“加噪”过程，离散版本是
 在连续时间极限下，这个过程可以写成如下线性 SDE：
 
 $$
-dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} d\omega.
+dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} dW.
 $$
 
 在这里：
@@ -463,13 +480,13 @@ $$
 正向：
 
 $$
-dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} d\omega.
+dx_t = -\frac{1}{2} \beta(t) x_t dt + \sqrt{\beta(t)} dW.
 $$
 
 边缘密度写作 $q_t(x)$。则反向 SDE 为
 
 $$
-dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) \nabla_{x_t} \log q_t(x_t) \right] dt + \sqrt{\beta(t)} d\omega.
+dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) \nabla_{x_t} \log q_t(x_t) \right] dt + \sqrt{\beta(t)} dW.
 $$
 
 这一条就是 Murphy 书里 25.50 的内容：反向 drift 等于
@@ -488,13 +505,13 @@ $$
 于是将上式中的 $\nabla_{x_t} \log q_t(x_t)$ 替换掉，得到“学习版”的反向 SDE：
 
 $$
-dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) s_\theta(x_t,t) \right] dt + \sqrt{\beta(t)} d\omega.
+dx_t = \left[ -\frac{1}{2} \beta(t) x_t - \beta(t) s_\theta(x_t,t) \right] dt + \sqrt{\beta(t)} dW.
 $$
 
 这可以稍微整理一下，把括号写成一个整体：
 
 $$
-dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \sqrt{\beta(t)} d\omega.
+dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \sqrt{\beta(t)} dW.
 $$
 
 这就是 Murphy 书中 25.52 的形式。
@@ -504,7 +521,7 @@ $$
 对一般的 SDE
 
 $$
-dx_t = \mu(x_t,t) dt + \sigma(t) d\omega,
+dx_t = \mu(x_t,t) dt + \sigma(t) dW,
 $$
 
 用 Euler-Maruyama 方法、时间步长为 $\Delta t$ 时，有近似离散化
@@ -546,7 +563,7 @@ $$
 先写出反向 SDE 的通用形式（已经把 score 用网络近似了）：
 
 $$
-dx_t = \big[ f(x_t,t) - g(t)^2 s_\theta(x_t,t) \big] dt + g(t) d\omega.
+dx_t = \big[ f(x_t,t) - g(t)^2 s_\theta(x_t,t) \big] dt + g(t) dW.
 $$
 
 写成更抽象一点的形式方便套公式：
@@ -708,13 +725,13 @@ $$
 回顾 25.52 的反向 SDE（带 $s_\theta$）：
 
 $$
-dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \beta(t) d\omega.
+dx_t = -\frac{1}{2} \beta(t) \big[ x_t + 2 s_\theta(x_t,t) \big] dt + \beta(t) dW.
 $$
 
 展开括号，将 drift 分成两项：
 
 $$
-dx_t = -\frac{1}{2} \beta(t) \big[ x_t + s_\theta(x_t,t) \big] dt - \frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) d\omega.
+dx_t = -\frac{1}{2} \beta(t) \big[ x_t + s_\theta(x_t,t) \big] dt - \frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) dW.
 $$
 
 ### 8.2 识别出 ODE 部分和 Langevin 部分
@@ -732,7 +749,7 @@ $$
 - 后两项合在一起
 
   $$
-  -\frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) d\omega
+  -\frac{1}{2} \beta(t) s_\theta(x_t,t) dt + \beta(t) dW
   $$
 
   可以看作一个“沿 score 的 Langevin 步”：有一部分 deterministic drift 沿着 score 的方向，还有一部分是纯高斯噪声。
@@ -770,10 +787,10 @@ Murphy 在 25.57 的文字解释就是在说：
 
 <!-- ## 5. 时间反转与反向 SDE（Murphy 25.49）
 
-正向 SDE $dx_t = f(x_t,t) dt + g(t) d\omega$（$t\in[0,T]$），边缘 $X_t \sim q_t$。令反向时间 $Y_\tau = X_{T-\tau}$，Anderson 定理给出反向 SDE
+正向 SDE $dx_t = f(x_t,t) dt + g(t) dW$（$t\in[0,T]$），边缘 $X_t \sim q_t$。令反向时间 $Y_\tau = X_{T-\tau}$，Anderson 定理给出反向 SDE
 
 $$
-dx_t = \big[f(x,t) - g(t)^2 \nabla_x \log q_t(x)\big] dt + g(t) d\omega
+dx_t = \big[f(x,t) - g(t)^2 \nabla_x \log q_t(x)\big] dt + g(t) dW
 $$
 
 额外 drift 正是沿 score 的修正。实践中以网络 $s_\theta(x,t)$ 近似 $\nabla_x \log q_t(x)$。
@@ -782,14 +799,14 @@ $$
 
 ### 6.1 前向 SDE 形式
 
-DDPM 连续极限：$dx_t = -\tfrac12 \beta(t) x_t dt + \sqrt{\beta(t)} d\omega$，即 $f(x,t)=-\tfrac12 \beta(t) x$，$g(t)=\sqrt{\beta(t)}$。
+DDPM 连续极限：$dx_t = -\tfrac12 \beta(t) x_t dt + \sqrt{\beta(t)} dW$，即 $f(x,t)=-\tfrac12 \beta(t) x$，$g(t)=\sqrt{\beta(t)}$。
 
 ### 6.2 真·反向 SDE（25.50）
 
 代入 25.49：
 
 $$
-dx_t = \big[-\tfrac12 \beta(t) x_t - \beta(t)^2 \nabla_x \log q_t(x_t)\big] dt + \beta(t) d\omega
+dx_t = \big[-\tfrac12 \beta(t) x_t - \beta(t)^2 \nabla_x \log q_t(x_t)\big] dt + \beta(t) dW
 $$
 
 ### 6.3 用 $s_\theta$ 近似 score（25.52）
@@ -797,12 +814,12 @@ $$
 以 $s_\theta \approx \nabla_x \log q_t$，得
 
 $$
-dx_t = -\tfrac12 \beta(t) [x_t + 2 s_\theta(x_t,t)] dt + \beta(t) d\omega
+dx_t = -\tfrac12 \beta(t) [x_t + 2 s_\theta(x_t,t)] dt + \beta(t) dW
 $$
 
 ### 6.4 Euler-Maruyama（25.53）
 
-对一般 $dx_t = \mu(x_t,t) dt + \sigma(t) d\omega$，步长 $\Delta t$ 有 $x_{t-1} = x_t + \mu(x_t,t)\Delta t + \sigma(t)\sqrt{\Delta t} \varepsilon_t$。用 $\mu = -\tfrac12 \beta(t)[x+2 s_\theta]$ 得
+对一般 $dx_t = \mu(x_t,t) dt + \sigma(t) dW$，步长 $\Delta t$ 有 $x_{t-1} = x_t + \mu(x_t,t)\Delta t + \sigma(t)\sqrt{\Delta t} \varepsilon_t$。用 $\mu = -\tfrac12 \beta(t)[x+2 s_\theta]$ 得
 
 $$
 x_{t-1} = x_t + \tfrac12 \beta(t) [x_t + 2 s_\theta(x_t,t)] \Delta t + \beta(t) \sqrt{\Delta t} \varepsilon_t
@@ -812,7 +829,7 @@ $$
 
 ### 7.1 反向 SDE 的 FP
 
-从 $dx_t = [f - g^2 s_\theta] dt + g d\omega$ 得
+从 $dx_t = [f - g^2 s_\theta] dt + g dW$ 得
 
 $$
 \partial_t p_t = -\nabla \cdot \big([f - g^2 s_\theta] p_t\big) + \tfrac12 g^2 \Delta_x p_t
@@ -851,7 +868,7 @@ Euler 形式：$x_{t-1} = x_t + \tfrac12 \beta(t) [x_t + s_\theta(x_t,t)] \Delta
 把 25.52 拆成
 
 $$
-dx_t = -\tfrac12 \beta(t) [x_t + s_\theta(x_t,t)] dt + \big[-\tfrac12 \beta(t) s_\theta(x_t,t) dt + \beta(t) d\omega\big]
+dx_t = -\tfrac12 \beta(t) [x_t + s_\theta(x_t,t)] dt + \big[-\tfrac12 \beta(t) s_\theta(x_t,t) dt + \beta(t) dW\big]
 $$
 
 采样可选：只用 ODE（确定性），只用 SDE（全随机），或 ODE + 轻微 Langevin。 -->
