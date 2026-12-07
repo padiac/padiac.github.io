@@ -257,27 +257,49 @@ $$
 E_{q(x_{t-1},x_t,x_{t+1}\mid x_0)}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1})} \right] = E_{q(x_{t-1},x_{t+1}\mid x_0)} E_{q(x_t\mid x_{t-1},x_{t+1},x_0)}\left[ \log p_\theta(x_t\mid x_{t+1}) - \log q(x_t\mid x_{t-1}) \right].
 $$
 
-但在前向链里，给定 $x_{t-1}$ 之后 $x_t$ 与 $(x_{t+1},x_0)$ 无关：
-  $q(x_t\mid x_{t-1},x_{t+1},x_0) = q(x_t\mid x_{t-1})$
-所以内层期望就是
+内层期望的分布是 $q(x_t\mid x_{t-1},x_{t+1},x_0)$。这里要小心马尔可夫性到底给了什么：给定 $x_{t-1}$，**过去**的 $x_0$ 确实可以去掉；但 $x_{t+1}$ 是从 $x_t$ 加噪生成的，属于**未来**，知道 $x_{t+1}$ 会反过来提供 $x_t$ 的信息，所以不能去掉。正确的是
 
 $$
-E_{q(x_t\mid x_{t-1})}\left[ \log p_\theta(x_t\mid x_{t+1}) - \log q(x_t\mid x_{t-1}) \right] = -E_{q(x_t\mid x_{t-1})}\left[ \log \frac{q(x_t\mid x_{t-1})}{p_\theta(x_t\mid x_{t+1})} \right] = -D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr).
+q(x_t\mid x_{t-1},x_{t+1},x_0) = q(x_t\mid x_{t-1},x_{t+1}) \propto q(x_t\mid x_{t-1})\,q(x_{t+1}\mid x_t),
+$$
+
+它是一个"两头夹住"的分布，一般 $\neq q(x_t\mid x_{t-1})$。
+
+> 注意：Luo 原文 (44)→(45) 的第三项，相当于默认了 $q(x_t\mid x_{t-1},x_{t+1}) = q(x_t\mid x_{t-1})$，这一步不成立。原文的 (45) 在这一项上是错的。
+
+内层期望对 $q(x_t\mid x_{t-1},x_{t+1})$ 求，而 log 里面是 $p_\theta$ 和 $q(x_t\mid x_{t-1})$ 两个不同的分布，凑不成一个 KL。在 log 里减去再加上 $\log q(x_t\mid x_{t-1},x_{t+1})$：
+
+$$
+\begin{aligned}
+&E_{q(x_t\mid x_{t-1},x_{t+1})}\left[ \log p_\theta(x_t\mid x_{t+1}) - \log q(x_t\mid x_{t-1}) \right] \\
+&= E_{q(x_t\mid x_{t-1},x_{t+1})}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1},x_{t+1})} \right] + E_{q(x_t\mid x_{t-1},x_{t+1})}\left[ \log \frac{q(x_t\mid x_{t-1},x_{t+1})}{q(x_t\mid x_{t-1})} \right] \\
+&= -D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr) + D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert q(x_t\mid x_{t-1}) \bigr).
+\end{aligned}
 $$
 
 因此第三项整体变成
 
 $$
-E_{q(x_{t-1},x_t,x_{t+1}\mid x_0)}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1})} \right] = -E_{q(x_{t-1},x_{t+1}\mid x_0)}\left[ D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr) \right].
+\begin{aligned}
+&E_{q(x_{t-1},x_t,x_{t+1}\mid x_0)}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1})} \right] \\
+&= E_{q(x_{t-1},x_{t+1}\mid x_0)}\Bigl[ -D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr) \\
+&\qquad + D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert q(x_t\mid x_{t-1}) \bigr) \Bigr].
+\end{aligned}
 $$
 
-把它代回式 (44) 的求和中，就得到式 (45) 里的 consistency term。
+第二个 KL 不含 $\theta$，对优化是常数；但它不为零，所以不能像原文那样直接省略。
 
-3. 把结果合起来就是式 (45)
+3. 把结果合起来（式 (45) 的正确版本）
 
 $$
-L(x_0) = E_{q(x_1\mid x_0)}[\log p_\theta(x_0\mid x_1)] - E_{q(x_{T-1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_T\mid x_{T-1}) \Vert p(x_T))\big] - \sum_{t=1}^{T-1} E_{q(x_{t-1},x_{t+1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_t\mid x_{t-1}) \Vert p_\theta(x_t\mid x_{t+1}))\big].
+\begin{aligned}
+L(x_0) ={}& E_{q(x_1\mid x_0)}[\log p_\theta(x_0\mid x_1)] - E_{q(x_{T-1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_T\mid x_{T-1}) \Vert p(x_T))\big] \\
+&- \sum_{t=1}^{T-1} E_{q(x_{t-1},x_{t+1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_t\mid x_{t-1},x_{t+1}) \Vert p_\theta(x_t\mid x_{t+1}))\big] \\
+&+ \sum_{t=1}^{T-1} E_{q(x_{t-1},x_{t+1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_t\mid x_{t-1},x_{t+1}) \Vert q(x_t\mid x_{t-1}))\big].
+\end{aligned}
 $$
+
+即使修正之后，这种拆法每一项都要对 $x_{t-1}$ 和 $x_{t+1}$ 两个随机变量求期望，方差大，而且中间每一步的 KL 也没有清楚的含义。这正是原文接下来改用贝叶斯翻转 $q(x_t\mid x_{t-1},x_0)=\frac{q(x_{t-1}\mid x_t,x_0)\,q(x_t\mid x_0)}{q(x_{t-1}\mid x_0)}$ 重新推导 (46)–(58) 的原因；那条推导是对的，后面的结论不受这里的错误影响。
 
 
 

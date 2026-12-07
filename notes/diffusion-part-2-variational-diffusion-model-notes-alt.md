@@ -248,27 +248,49 @@ $$
 E_{q(x_{t-1},x_t,x_{t+1}\mid x_0)}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1})} \right] = E_{q(x_{t-1},x_{t+1}\mid x_0)} E_{q(x_t\mid x_{t-1},x_{t+1},x_0)}\left[ \log p_\theta(x_t\mid x_{t+1}) - \log q(x_t\mid x_{t-1}) \right].
 $$
 
-In the forward chain, given $x_{t-1}$, $x_t$ is independent of $(x_{t+1},x_0)$, so
-  $q(x_t\mid x_{t-1},x_{t+1},x_0) = q(x_t\mid x_{t-1})$.
-Hence
+The inner expectation is over $q(x_t\mid x_{t-1},x_{t+1},x_0)$. Be careful about what the Markov property gives here: given $x_{t-1}$, the **past** variable $x_0$ can be dropped, but $x_{t+1}$ is generated from $x_t$, so it lies in the **future** and carries information about $x_t$. It cannot be dropped. The correct statement is
 
 $$
-E_{q(x_t\mid x_{t-1})}\left[ \log p_\theta(x_t\mid x_{t+1}) - \log q(x_t\mid x_{t-1}) \right] = -E_{q(x_t\mid x_{t-1})}\left[ \log \frac{q(x_t\mid x_{t-1})}{p_\theta(x_t\mid x_{t+1})} \right] = -D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr).
+q(x_t\mid x_{t-1},x_{t+1},x_0) = q(x_t\mid x_{t-1},x_{t+1}) \propto q(x_t\mid x_{t-1})\,q(x_{t+1}\mid x_t),
 $$
 
-So
+a distribution pinned at both ends, which in general $\neq q(x_t\mid x_{t-1})$.
+
+> Note: the third term of Luo's (44)→(45) implicitly assumes $q(x_t\mid x_{t-1},x_{t+1}) = q(x_t\mid x_{t-1})$. That step does not hold, so the original (45) is wrong in this term.
+
+The expectation is over $q(x_t\mid x_{t-1},x_{t+1})$, while the log contains two different distributions, $p_\theta$ and $q(x_t\mid x_{t-1})$, so it is not a single KL. Subtract and add $\log q(x_t\mid x_{t-1},x_{t+1})$:
 
 $$
-E_{q(x_{t-1},x_t,x_{t+1}\mid x_0)}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1})} \right] = -E_{q(x_{t-1},x_{t+1}\mid x_0)}\left[ D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr) \right].
+\begin{aligned}
+&E_{q(x_t\mid x_{t-1},x_{t+1})}\left[ \log p_\theta(x_t\mid x_{t+1}) - \log q(x_t\mid x_{t-1}) \right] \\
+&= E_{q(x_t\mid x_{t-1},x_{t+1})}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1},x_{t+1})} \right] + E_{q(x_t\mid x_{t-1},x_{t+1})}\left[ \log \frac{q(x_t\mid x_{t-1},x_{t+1})}{q(x_t\mid x_{t-1})} \right] \\
+&= -D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr) + D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert q(x_t\mid x_{t-1}) \bigr).
+\end{aligned}
 $$
 
-Plugging back into the sum of (44) yields the consistency term in (45).
-
-3. Combine to get (45):
+So the third term becomes
 
 $$
-L(x_0) = E_{q(x_1\mid x_0)}[\log p_\theta(x_0\mid x_1)] - E_{q(x_{T-1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_T\mid x_{T-1}) \Vert p(x_T))\big] - \sum_{t=1}^{T-1} E_{q(x_{t-1},x_{t+1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_t\mid x_{t-1}) \Vert p_\theta(x_t\mid x_{t+1}))\big].
+\begin{aligned}
+&E_{q(x_{t-1},x_t,x_{t+1}\mid x_0)}\left[ \log \frac{p_\theta(x_t\mid x_{t+1})}{q(x_t\mid x_{t-1})} \right] \\
+&= E_{q(x_{t-1},x_{t+1}\mid x_0)}\Bigl[ -D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert p_\theta(x_t\mid x_{t+1}) \bigr) \\
+&\qquad + D_{\mathrm{KL}}\bigl( q(x_t\mid x_{t-1},x_{t+1}) \Vert q(x_t\mid x_{t-1}) \bigr) \Bigr].
+\end{aligned}
 $$
+
+The second KL does not depend on $\theta$, so it is a constant for optimization, but it is not zero and cannot simply be dropped as in the original.
+
+3. Combine (corrected version of (45)):
+
+$$
+\begin{aligned}
+L(x_0) ={}& E_{q(x_1\mid x_0)}[\log p_\theta(x_0\mid x_1)] - E_{q(x_{T-1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_T\mid x_{T-1}) \Vert p(x_T))\big] \\
+&- \sum_{t=1}^{T-1} E_{q(x_{t-1},x_{t+1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_t\mid x_{t-1},x_{t+1}) \Vert p_\theta(x_t\mid x_{t+1}))\big] \\
+&+ \sum_{t=1}^{T-1} E_{q(x_{t-1},x_{t+1}\mid x_0)}\big[D_{\mathrm{KL}}(q(x_t\mid x_{t-1},x_{t+1}) \Vert q(x_t\mid x_{t-1}))\big].
+\end{aligned}
+$$
+
+Even after the fix, every term in this decomposition needs an expectation over two random variables, $x_{t-1}$ and $x_{t+1}$, which gives high variance, and the per-step KLs have no clear meaning. That is why the paper next switches to the Bayes flip $q(x_t\mid x_{t-1},x_0)=\frac{q(x_{t-1}\mid x_t,x_0)\,q(x_t\mid x_0)}{q(x_{t-1}\mid x_0)}$ and re-derives (46)–(58). That derivation is correct, so the later conclusions are not affected by this error.
 
 
 
