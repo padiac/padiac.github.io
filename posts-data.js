@@ -1,5 +1,12 @@
 window.POSTS = [
   {
+    slug: 'robotics-so101-llm-control-without-training',
+    title: 'Robotics - Driving the SO-101 with an LLM, No Training',
+    date: '2026-12-16T17:56:21Z',
+    category: 'Robotics',
+    summary: 'No training: Claude writes the control skills and plans with them from one sentence. How the model is called, what worked, what failed, and open questions.'
+  },
+  {
     slug: 'ai-research-fast-learning-vs-forgetting-protection-and-repetition',
     title: 'AI Research - 学得快与不遗忘: 一个问题还是几个, 以及 "保护 + 重复" 猜想的检验',
     date: '2026-12-04T22:01:49Z',
