@@ -1,5 +1,12 @@
 window.POSTS = [
   {
+    slug: 'robotics-so101-llm-control-without-training-zh',
+    title: 'Robotics - 用 LLM 驱动 SO-101 机械臂, 不训练 (中文版)',
+    date: '2026-12-17T00:46:05Z',
+    category: 'Robotics',
+    summary: '不训练: Claude 写控制技能, 再用一句话调用这些技能做规划. 模型怎么被调用, 哪些成了, 哪些没成, 以及还没解决的问题.'
+  },
+  {
     slug: 'robotics-so101-llm-control-without-training',
     title: 'Robotics - Driving the SO-101 with an LLM, No Training',
     date: '2026-12-16T17:56:21Z',

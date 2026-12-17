@@ -1,3 +1,5 @@
+([中文版](post.html?slug=robotics-so101-llm-control-without-training-zh))
+
 The [previous post](post.html?slug=robotics-so101-project-progress) was about training policies for my SO-101 arm from teleoperated demonstrations. This one tries the opposite: no training at all. A frontier LLM (Claude) writes the control program, and at run time you type one sentence, such as "put the red one into the bowl", and the arm does it. Below is how it is wired, how often the model is actually called, and what worked and what did not over about two days of experiments. (Written 2026-12-16. A real-robot video will be added here later.)
 
 ## The short version
