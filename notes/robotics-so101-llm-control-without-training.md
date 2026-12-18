@@ -196,6 +196,21 @@ For a few hours the wrist camera was dropping out on a shared USB hub, and Claud
 - **Contact is where geometry runs out.** Placing a cube on a tower, nudging it square, gripping it without tipping it: these depend on friction and small forces, and the servos only report a rough load. How much further can careful geometry and slow motion go before this needs force sensing or a learned policy?
 - **Why is the top camera wrong in a way one model cannot fix?** Refitting the camera with points at several heights did not make all heights consistent. That suggests the error is partly in the arm's own kinematics or the table not being flat, not the camera. For now a per-height correction table covers it, but I don't know the real cause.
 
+## 2026-12-17 Milestone: Three Demos
+
+On December 17, we recorded three full end-to-end demos on the real arm, each triggered by **one sentence** in the console (`robot.py` planning over skills):
+
+| Instruction | Result | Total time | Video |
+|---|---|---|---|
+| Put all the cubes on the table into the bowl | 6/6 into the bowl | 5:21 | [SO-101 + Claude: Put All the Cubes in the Bowl](https://youtu.be/6bsGU5G-VnQ) |
+| Take the cubes out of the bowl onto the table one by one in order: red, yellow, blue, green, purple, pink | 6/6 in one pass | 4:37 | [SO-101 + Claude: Take the Cubes Out in Colour Order](https://youtu.be/ZC3wrjq8czQ) |
+| Stack any four cubes in the bowl | One `stack 4` command, 4-layer tower (bottom to top: red, green, blue, purple) | 7:34 | [SO-101 + Claude: Stack a Four-Cube Tower](https://youtu.be/KLBxVvSpIFY) |
+
+### What was bad and what we learned
+
+- **Too slow — the roadmap was missing a "time" column.** Moving 6 cubes into the bowl took 5:21, taking them out in order took 4:37, and stacking four took 7:34 (median ~40 s per cube). Chasing reliability alone piled extra steps onto every cycle: parking and re-scanning the whole table after each cube, hovering to measure, nipping to calibrate, staging to an easier spot, re-checking after placement, and flying the wrist camera close just to look. The next phase strips this down under seven hard motion rules (at most two looks per cube, never grab and put down again, hide latency by looking and planning while moving), targeting ≤ 20 s per cube and ≤ 2.5 min for demo 1.
+- **The worker cannot judge its own work.** It is easy for a coding agent to spend a whole day tuning a 4-layer tower while missing bigger issues right in front of it—such as closing the gripper blindly when the wrist camera did not find a cube, or testing on a different code path from the demo. Going forward, tests must run the exact same code path as demos (one path per job), backed by an independent reviewer agent that audits the ledger and photos.
+
 ## Next steps
 
 - After a missed grasp, look again and re-grip on the spot instead of finishing the whole cycle and starting over.
