@@ -202,9 +202,27 @@ Claude 的结论是 6 层超出了机械臂的能力, 因为它没法升到足�
 
 | 一句话指令 | 结果 | 总用时 | 视频 |
 |---|---|---|---|
-| 把桌上所有方块都放进碗里 | 6/6 全部放进碗里 | 5:21 | [SO-101 + Claude: Put All the Cubes in the Bowl](https://youtu.be/6bsGU5G-VnQ) |
-| 按 红、黄、蓝、绿、紫、粉 的顺序，把方块一块一块从碗里拿到桌上 | 6/6 一次成 | 4:37 | [SO-101 + Claude: Take the Cubes Out in Colour Order](https://youtu.be/ZC3wrjq8czQ) |
-| 在碗里随便叠四个方块 | 一条 `stack 4` 完成四层（下到上：红、绿、蓝、紫） | 7:34 | [SO-101 + Claude: Stack a Four-Cube Tower](https://youtu.be/KLBxVvSpIFY) |
+| 把桌上所有方块都放进碗里 | 6/6 全部放进碗里 | 5:21 | [SO-101 + Claude: Put All the Cubes in the Bowl](https://www.youtube.com/watch?v=6bsGU5G-VnQ) |
+| 按 红、黄、蓝、绿、紫、粉 的顺序，把方块一块一块从碗里拿到桌上 | 6/6 一次成 | 4:37 | [SO-101 + Claude: Take the Cubes Out in Colour Order](https://www.youtube.com/watch?v=ZC3wrjq8czQ) |
+| 在碗里随便叠四个方块 | 一条 `stack 4` 完成四层（下到上：红、绿、蓝、紫） | 7:34 | [SO-101 + Claude: Stack a Four-Cube Tower](https://www.youtube.com/watch?v=KLBxVvSpIFY) |
+
+**Demo 1：把桌上所有方块都放进碗里（6/6，5:21）**
+
+[![SO-101 + Claude: Put All the Cubes in the Bowl | One Sentence, No Training](https://img.youtube.com/vi/6bsGU5G-VnQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=6bsGU5G-VnQ)
+
+[YouTube: SO-101 + Claude: Put All the Cubes in the Bowl | One Sentence, No Training](https://www.youtube.com/watch?v=6bsGU5G-VnQ)
+
+**Demo 2：按 红、黄、蓝、绿、紫、粉 的顺序，把方块一块一块从碗里拿到桌上（6/6，4:37）**
+
+[![SO-101 + Claude: Take the Cubes Out in Colour Order | One Sentence, No Training](https://img.youtube.com/vi/ZC3wrjq8czQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZC3wrjq8czQ)
+
+[YouTube: SO-101 + Claude: Take the Cubes Out in Colour Order | One Sentence, No Training](https://www.youtube.com/watch?v=ZC3wrjq8czQ)
+
+**Demo 3：在碗里随便叠四个方块（一条 `stack 4`，四层，7:34）**
+
+[![SO-101 + Claude: Stack a Four-Cube Tower | One Sentence, No Training](https://img.youtube.com/vi/KLBxVvSpIFY/maxresdefault.jpg)](https://www.youtube.com/watch?v=KLBxVvSpIFY)
+
+[YouTube: SO-101 + Claude: Stack a Four-Cube Tower | One Sentence, No Training](https://www.youtube.com/watch?v=KLBxVvSpIFY)
 
 ### 哪里不好、学到了什么
 

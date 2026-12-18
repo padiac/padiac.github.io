@@ -202,9 +202,27 @@ On December 17, we recorded three full end-to-end demos on the real arm, each tr
 
 | Instruction | Result | Total time | Video |
 |---|---|---|---|
-| Put all the cubes on the table into the bowl | 6/6 into the bowl | 5:21 | [SO-101 + Claude: Put All the Cubes in the Bowl](https://youtu.be/6bsGU5G-VnQ) |
-| Take the cubes out of the bowl onto the table one by one in order: red, yellow, blue, green, purple, pink | 6/6 in one pass | 4:37 | [SO-101 + Claude: Take the Cubes Out in Colour Order](https://youtu.be/ZC3wrjq8czQ) |
-| Stack any four cubes in the bowl | One `stack 4` command, 4-layer tower (bottom to top: red, green, blue, purple) | 7:34 | [SO-101 + Claude: Stack a Four-Cube Tower](https://youtu.be/KLBxVvSpIFY) |
+| Put all the cubes on the table into the bowl | 6/6 into the bowl | 5:21 | [SO-101 + Claude: Put All the Cubes in the Bowl](https://www.youtube.com/watch?v=6bsGU5G-VnQ) |
+| Take the cubes out of the bowl onto the table one by one in order: red, yellow, blue, green, purple, pink | 6/6 in one pass | 4:37 | [SO-101 + Claude: Take the Cubes Out in Colour Order](https://www.youtube.com/watch?v=ZC3wrjq8czQ) |
+| Stack any four cubes in the bowl | One `stack 4` command, 4-layer tower (bottom to top: red, green, blue, purple) | 7:34 | [SO-101 + Claude: Stack a Four-Cube Tower](https://www.youtube.com/watch?v=KLBxVvSpIFY) |
+
+**Demo 1: Put all the cubes on the table into the bowl (6/6, 5:21)**
+
+[![SO-101 + Claude: Put All the Cubes in the Bowl | One Sentence, No Training](https://img.youtube.com/vi/6bsGU5G-VnQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=6bsGU5G-VnQ)
+
+[YouTube: SO-101 + Claude: Put All the Cubes in the Bowl | One Sentence, No Training](https://www.youtube.com/watch?v=6bsGU5G-VnQ)
+
+**Demo 2: Take the cubes out of the bowl in colour order (6/6, 4:37)**
+
+[![SO-101 + Claude: Take the Cubes Out in Colour Order | One Sentence, No Training](https://img.youtube.com/vi/ZC3wrjq8czQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZC3wrjq8czQ)
+
+[YouTube: SO-101 + Claude: Take the Cubes Out in Colour Order | One Sentence, No Training](https://www.youtube.com/watch?v=ZC3wrjq8czQ)
+
+**Demo 3: Stack any four cubes in the bowl (one `stack 4` command, 4-layer tower, 7:34)**
+
+[![SO-101 + Claude: Stack a Four-Cube Tower | One Sentence, No Training](https://img.youtube.com/vi/KLBxVvSpIFY/maxresdefault.jpg)](https://www.youtube.com/watch?v=KLBxVvSpIFY)
+
+[YouTube: SO-101 + Claude: Stack a Four-Cube Tower | One Sentence, No Training](https://www.youtube.com/watch?v=KLBxVvSpIFY)
 
 ### What was bad and what we learned
 
